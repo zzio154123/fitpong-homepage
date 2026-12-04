@@ -126,7 +126,17 @@ h2{font-size:clamp(30px,3.8vw,48px);line-height:1.28;letter-spacing:-.035em;font
 .grouphd span{font:600 14px/1 Poppins,sans-serif;color:#4aa8e8}
 .grouphd span{font-size:16px}
 .chan{background:var(--paper);position:relative;isolation:isolate;overflow:clip;color:var(--ink)}
-.about{background:transparent;position:relative;isolation:isolate;overflow:clip;margin:20px 0 0;color:#8b8d93;font-size:12px}
+.about{background:transparent;position:relative;isolation:isolate;overflow:clip}
+.chan .grouphd{margin-top:0}
+.chan .grouphd span{color:var(--blue)}
+.chan .row{border-top-color:var(--rule)}
+.chan .row:last-child{border-bottom:0}
+.chan.band{padding-bottom:clamp(40px,5vw,72px)}
+.chan .row:hover h3{color:var(--blue)}
+.chan .row p{color:var(--grey)}
+
+.chan .row li::before{background:var(--blue)}
+.more{text-align:right;margin:20px 0 0;color:#8b8d93;font-size:12px}
 .about p{color:var(--grey);font-size:17px;margin:0 0 16px}
 .about p strong{color:var(--ink)}
 .vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(48px,6vw,80px)}
@@ -202,17 +212,7 @@ footer .fmeta a:hover{color:var(--blue)}
 footer small{font-size:11px;color:#a2a4aa}
 .strong::before{content:"";position:absolute;inset:-5%;z-index:-1;pointer-events:none;background:radial-gradient(circle 560px at 96% 6%,rgba(0,107,177,.34),transparent 70%),radial-gradient(circle 680px at 0% 50%,rgba(0,107,177,.36),transparent 70%),radial-gradient(circle 560px at 102% 94%,rgba(0,107,177,.3),transparent 70%);animation:sway1 19s ease-in-out 0s infinite alternate;will-change:transform}
 .chan::before{content:"";position:absolute;inset:-5%;z-index:-1;pointer-events:none;background:radial-gradient(circle 520px at 0% 0%,rgba(0,107,177,.15),transparent 70%),radial-gradient(circle 520px at 0% 62%,rgba(0,107,177,.15),transparent 70%),radial-gradient(circle 600px at 100% 30%,rgba(0,107,177,.16),transparent 70%),radial-gradient(circle 480px at 100% 80%,rgba(0,107,177,.14),transparent 70%),radial-gradient(circle 460px at -2% 100%,rgba(0,107,177,.09),transparent 70%);animation:sway2 23s ease-in-out -3s infinite alternate;will-change:transform}
-.about::before{content:"";position:absolute;inset:-5%;z-index:-1;pointer-events:none;background:radial-gradient(circle 560px at 0% 20%,rgba(0,107,177,.16),transparent 70%),radial-gradient(circle 420px at 100% 100%,rgba(0,107,177,.08),transparent 70%)}
-.chan .grouphd{margin-top:0}
-.chan .grouphd span{color:var(--blue)}
-.chan .row{border-top-color:var(--rule)}
-.chan .row:last-child{border-bottom:0}
-.chan.band{padding-bottom:clamp(40px,5vw,72px)}
-.chan .row:hover h3{color:var(--blue)}
-.chan .row p{color:var(--grey)}
-
-.chan .row li::before{background:var(--blue)}
-.more{text-align:right;animation:sway1 21s ease-in-out -6s infinite alternate;will-change:transform}
+.about::before{content:"";position:absolute;inset:-5%;z-index:-1;pointer-events:none;background:radial-gradient(circle 560px at 0% 20%,rgba(0,107,177,.16),transparent 70%),radial-gradient(circle 420px at 100% 100%,rgba(0,107,177,.08),transparent 70%);animation:sway1 21s ease-in-out -6s infinite alternate;will-change:transform}
 .flow::before{content:"";position:absolute;inset:-5%;z-index:-1;pointer-events:none;background:radial-gradient(circle 600px at -4% 100%,rgba(0,107,177,.34),transparent 70%),radial-gradient(circle 420px at 100% 0%,rgba(0,107,177,.16),transparent 70%);animation:sway2 17s ease-in-out -9s infinite alternate;will-change:transform}
 .endwrap::before{content:"";position:absolute;inset:-5%;z-index:-1;pointer-events:none;background:radial-gradient(circle 720px at 100% 100%,rgba(0,107,177,.36),transparent 70%),radial-gradient(circle 560px at 62% 18%,rgba(0,107,177,.22),transparent 70%),radial-gradient(circle 480px at 0% 100%,rgba(0,107,177,.16),transparent 70%);animation:sway1 20s ease-in-out -12s infinite alternate;will-change:transform}
 @keyframes sway1{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(5%,-4%) rotate(4deg) scale(1.06)}100%{transform:translate(-4%,5%) rotate(-3deg) scale(.97)}}
