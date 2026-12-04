@@ -58,10 +58,8 @@ nav ul a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .hero{position:relative;overflow:hidden;background:#0f1012;isolation:isolate;color:#f5f5f3;padding-top:calc(clamp(48px,6vw,96px) + 16px);padding-bottom:0}
 .glow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .glow i{position:absolute;width:var(--s);height:var(--s);left:var(--x);top:var(--y);border-radius:50%;background:radial-gradient(closest-side,rgba(0,107,177,var(--a)),transparent);filter:blur(40px);animation:float var(--d) ease-in-out var(--dl) infinite alternate;will-change:transform}
-.glow i:nth-child(1){--s:60vmax;--x:56%;--y:36%;--a:.7;--d:24s;--dl:-4s;--tx:-16vw;--ty:-14vh}
-.glow i:nth-child(2){--s:30vmax;--x:-8%;--y:-14%;--a:.42;--d:20s;--dl:-8s;--tx:20vw;--ty:18vh}
-.glow i:nth-child(3){--s:26vmax;--x:34%;--y:-6%;--a:.36;--d:26s;--dl:-13s;--tx:-12vw;--ty:30vh}
-.glow i:nth-child(4){--s:28vmax;--x:8%;--y:58%;--a:.38;--d:22s;--dl:-2s;--tx:24vw;--ty:-16vh}
+.glow i:nth-child(1){--s:60vmax;--x:56%;--y:36%;--a:.7;--d:13s;--dl:-3s;--tx:-18vw;--ty:-16vh}
+.glow i:nth-child(2){--s:44vmax;--x:-12%;--y:-20%;--a:.5;--d:11s;--dl:-6s;--tx:22vw;--ty:20vh}
 @keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(calc(var(--tx)*.6),calc(var(--ty)*-.4)) scale(1.18)}100%{transform:translate(var(--tx),var(--ty)) scale(.9)}}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);align-items:end;min-height:min(calc(100svh - 70px),860px)}
 .hero .txt{align-self:center;padding-bottom:clamp(48px,6vw,96px)}
@@ -236,7 +234,7 @@ footer small{font-size:11px;color:#a2a4aa}
 </nav>
 
 <header class="hero band" id="top">
-  <div class="glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="glow" aria-hidden="true"><i></i><i></i></div>
   <div class="in">
     <div class="txt">
       <h1 id="h1" class="wait"><span class="ln"><span>Viral</span></span><span class="ln"><span>executor,</span></span><span class="ln"><span class="hl">FITPONG</span></span></h1>
