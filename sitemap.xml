@@ -2,6 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.fitpong.co.kr/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fitpong.co.kr/category/beauty/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fitpong.co.kr/category/travel/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fitpong.co.kr/category/food/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fitpong.co.kr/category/event/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fitpong.co.kr/category/culture-pet/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.fitpong.co.kr/category/real-estate/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
 </urlset>
