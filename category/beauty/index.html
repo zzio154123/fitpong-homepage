@@ -58,9 +58,9 @@ nav .btn.dark{background:linear-gradient(180deg,rgba(130,200,248,.42),rgba(0,107
 .crumb{display:flex;gap:8px;align-items:center;font:500 13px/1 Poppins,"Noto Sans KR",sans-serif;color:var(--grey);margin:0 0 24px}
 .crumb a:hover{color:var(--ink)}
 .crumb b{color:var(--blue);font-weight:600}
-.mast{font:800 clamp(52px,9.5vw,140px)/.85 Poppins,sans-serif;letter-spacing:-.05em;text-transform:uppercase;margin:0 0 clamp(24px,3vw,36px);color:var(--ink)}
+.mast{font:800 clamp(52px,9.5vw,140px)/.85 Poppins,sans-serif;letter-spacing:-.05em;text-transform:uppercase;margin:0 0 clamp(10px,1.2vw,16px);color:var(--ink)}
 .hero h1{font-size:clamp(24px,3.1vw,40px);line-height:1.22;letter-spacing:-.04em;font-weight:800;margin:0 0 26px}
-.hero h1 span{color:var(--blue)}
+.hero h1 .ko{display:block;color:var(--blue);font-size:clamp(18px,1.8vw,24px);line-height:1.3;letter-spacing:-.02em;font-weight:700;margin:0 0 clamp(30px,3.6vw,52px)}
 .hero .lead{max-width:640px;margin:0 0 36px;color:#4a4c52;font-size:15px;font-weight:300;line-height:1.85}
 .hero .lead strong{color:var(--ink);font-weight:500}
 .hero .btn.dark{background:#fff;color:#0e0e10}
@@ -130,6 +130,7 @@ h2{font-size:clamp(24px,2.9vw,36px);line-height:1.28;letter-spacing:-.035em;font
 .arrows button:disabled{opacity:.3;cursor:default;background:rgba(14,14,16,.06);color:var(--ink)}
 .rail{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:6px 10px;margin-inline:calc(50% - 50vw);overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .rail::-webkit-scrollbar{display:none}
+.rail{cursor:grab;-webkit-user-select:none;user-select:none}.rail.drag{scroll-snap-type:none;cursor:grabbing}.rail.drag .cat{transform:none}
 .cat{flex:0 0 clamp(240px,24vw,330px);scroll-snap-align:center;background:#0f1012;color:#f5f5f3;border-radius:20px;padding:28px 26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .cat::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle 220px at 85% 100%,rgba(0,107,177,.55),transparent 70%);opacity:.7;transition:opacity .35s}
 .cat:hover{transform:translateY(-4px)}
@@ -182,7 +183,7 @@ footer small{font-size:11px;color:#a2a4aa}
   <div class="in">
     <p class="crumb"><a href="../../">FITPONG</a><span aria-hidden="true">/</span><a href="../../#campaign">Category</a><span aria-hidden="true">/</span><b>Beauty</b></p>
     <p class="mast" aria-hidden="true">Beauty</p>
-    <h1><span>뷰티 브랜드</span><br>인플루언서 마케팅 /<br class="m"> 바이럴 마케팅</h1>
+    <h1><span class="ko">뷰티 브랜드</span>인플루언서 마케팅<br>바이럴 마케팅</h1>
     <p class="lead">화장품은 써본 사람의 한마디가 가장 큰 설득이 됩니다.<br>핏퐁은 <strong>제품과 결이 맞는 뷰티 인플루언서</strong>를 직접 찾아 연결하고,<br>네이버 검색과 인스타그램 피드 양쪽에서 브랜드가 보이도록 실행합니다.</p>
     <ul class="tags" aria-label="섭외 분야">
       <li>스킨케어</li><li>메이크업</li><li>헤어 · 바디</li><li>향수</li><li>뷰티 디바이스</li><li>이너뷰티</li>
@@ -322,6 +323,12 @@ let t;r.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(wrap,140)},{
 p.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});x.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});
 r.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();p.click()}if(e.key==='ArrowRight'){e.preventDefault();x.click()}});
 let rw=r.clientWidth;addEventListener('resize',()=>{if(r.clientWidth!==rw){rw=r.clientWidth;start()}});
+let dn=false,sx=0,sl=0,mv=false;
+r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dn=true;mv=false;sx=e.clientX;sl=r.scrollLeft});
+addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx;if(!mv&&Math.abs(dx)>5){mv=true;r.classList.add('drag')}if(mv)r.scrollLeft=sl-dx});
+addEventListener('pointerup',()=>{if(!dn)return;dn=false;if(!mv)return;const m=r.scrollLeft+r.clientWidth/2;let b=null,bd=1e9;for(const c of r.children){const d=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(d<bd){bd=d;b=c}}r.scrollTo({left:b.offsetLeft+b.offsetWidth/2-r.clientWidth/2,behavior:'smooth'});setTimeout(()=>r.classList.remove('drag'),450)});
+r.addEventListener('click',e=>{if(mv){e.preventDefault();e.stopPropagation();mv=false}},true);
+r.addEventListener('dragstart',e=>e.preventDefault());
 start();requestAnimationFrame(start);document.fonts&&document.fonts.ready.then(start)})();
 </script>
 </body>
