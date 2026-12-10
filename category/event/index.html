@@ -108,7 +108,7 @@ h2{font-size:clamp(24px,2.9vw,36px);line-height:1.28;letter-spacing:-.035em;font
 .fit .head p:not(.kicker){color:#4a4c52}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule)}
 .card{padding:clamp(28px,3vw,40px) clamp(0px,2vw,32px) clamp(28px,3vw,40px) 0;border-bottom:1px solid var(--rule)}
-.card:nth-child(even){padding-left:clamp(20px,3vw,40px);border-left:1px solid var(--rule)}
+.card:nth-child(even){padding-left:clamp(20px,3vw,40px);border-left:1px solid var(--rule)}.card:nth-last-child(-n+2){border-bottom:0;padding-bottom:0}
 .card b{display:block;font:600 13px/1 Poppins,sans-serif;color:var(--blue);margin-bottom:14px}
 .card h3{margin:0 0 8px;font-size:17.5px;letter-spacing:-.02em}
 .card p{margin:0;color:#4a4c52;font-size:15px;line-height:1.8}
@@ -143,12 +143,12 @@ h2{font-size:clamp(24px,2.9vw,36px);line-height:1.28;letter-spacing:-.035em;font
 .arrows svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .arrows button:hover{background:var(--ink);color:#fff}
 .arrows button:disabled{opacity:.3;cursor:default;background:rgba(14,14,16,.06);color:var(--ink)}
-.rail{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:6px 10px;margin-inline:calc(50% - 50vw);overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rail{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:40px 56px;margin-inline:calc(50% - 50vw);overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .rail::-webkit-scrollbar{display:none}
-.rail{cursor:grab;-webkit-user-select:none;user-select:none}.rail.drag{scroll-snap-type:none;cursor:grabbing}.rail.drag .cat{transform:none}
-.cat{flex:0 0 clamp(240px,24vw,330px);scroll-snap-align:center;background:#0f1012;color:#f5f5f3;border-radius:20px;padding:28px 26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.rail{cursor:grab;-webkit-user-select:none;user-select:none}.rail.drag{scroll-snap-type:none;cursor:grabbing}
+.cat{flex:0 0 clamp(240px,24vw,330px);scroll-snap-align:center;background:#0f1012;color:#f5f5f3;border-radius:20px;padding:28px 26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate;transform-origin:center;will-change:transform;transition:box-shadow .35s}
 .cat::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle 220px at 85% 100%,rgba(0,107,177,.55),transparent 70%);opacity:.7;transition:opacity .35s}
-.cat:hover{transform:translateY(-4px)}
+.cat.mid{box-shadow:0 0 28px 10px rgba(255,255,255,.9),0 16px 30px rgba(0,40,80,.14)}
 .cat:hover::before{opacity:1}
 .cat .en{font:800 clamp(22px,2.2vw,28px)/1 Poppins,sans-serif;letter-spacing:-.04em;text-transform:uppercase}
 .cat .ko{margin:10px 0 0;font-size:14px;color:#a2a4aa}
@@ -177,7 +177,7 @@ footer small{font-size:11px;color:#a2a4aa}
 .js .rv.on{opacity:1;transform:none}
 
 @media(max-width:960px){.svc .row{grid-template-columns:48px minmax(0,1fr)}.svc .row>div:last-child{grid-column:2}.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}.faq .in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:780px){nav ul{display:none}nav .in{justify-content:space-between}.cards{grid-template-columns:minmax(0,1fr)}.card,.card:nth-child(even){padding:24px 0;border-left:0}}
+@media(max-width:780px){nav ul{display:none}nav .in{justify-content:space-between}.cards{grid-template-columns:minmax(0,1fr)}.card,.card:nth-child(even){padding:24px 0;border-left:0}.card:nth-last-child(2){border-bottom:1px solid var(--rule);padding-bottom:24px}.card:last-child{border-bottom:0;padding-bottom:0}}
 @media(max-width:600px){br.m{display:inline}body{font-size:14px}.hero .lead,.head p:not(.kicker){font-size:14.5px}.svc .row{grid-template-columns:minmax(0,1fr);gap:10px}.svc .row>div:last-child{grid-column:auto}.svc p{font-size:14px}.steps{grid-template-columns:minmax(0,1fr);row-gap:26px}.step{border-top:0;padding-top:0;text-align:center}.step+.step::before{content:"↓";display:block;font:200 22px/1 Poppins,sans-serif;color:rgba(255,255,255,.28);margin:0 0 18px}.qa summary{font-size:15.5px}.qa p{font-size:14px}.more{border-top:0;padding-top:56px}.arrows{display:none}.rail{gap:12px;-webkit-mask-image:none;mask-image:none}.cat{flex-basis:72vw;min-height:170px}.cta .txt{padding-block:72px}.cta h2{font-size:17px;margin-bottom:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow i,.strong::before,.fit::before,.flow::before,.endwrap::before{animation:none}.js .rv{transition:none}}
 </style>
@@ -187,7 +187,7 @@ footer small{font-size:11px;color:#a2a4aa}
 <nav>
   <div class="in">
     <a class="logo" href="../../"><img src="../../fitpong-img/logo-white.png" alt="FITPONG 홈"></a>
-    <ul><li><a href="../../#about">핏퐁 소개</a></li><li class="dd"><a href="../../#campaign" aria-current="page" aria-haspopup="true">카테고리<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="../beauty/"><b>Beauty</b><span>뷰티</span></a><a href="../travel/"><b>Travel</b><span>여행 · 관광</span></a><a href="../food/"><b>Food &amp; F&amp;B</b><span>식품 · 맛집</span></a><a href="../event/" class="on" aria-current="page"><b>Event</b><span>팝업 · 축제 · 행사</span></a><a href="../culture-pet/"><b>Culture &amp; Pet</b><span>공연 · 전시 · 펫</span></a><a href="../real-estate/"><b>Real Estate</b><span>분양 · 부동산</span></a></div></li><li><a href="../../#channel">채널</a></li><li><a href="../../#flow">진행안내</a></li></ul>
+    <ul><li><a href="../../#about">핏퐁 소개</a></li><li class="dd"><a href="../../#campaign" aria-current="page" aria-haspopup="true">카테고리<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="../../category/beauty/"><b>Beauty</b><span>뷰티</span></a><a href="../../category/travel/"><b>Travel</b><span>여행 · 관광</span></a><a href="../../category/food/"><b>Food &amp; F&amp;B</b><span>식품 · 맛집</span></a><a href="../../category/event/" class="on" aria-current="page"><b>Event</b><span>팝업 · 축제 · 행사</span></a><a href="../../category/culture-pet/"><b>Culture &amp; Pet</b><span>공연 · 전시 · 펫</span></a><a href="../../category/real-estate/"><b>Real Estate</b><span>분양 · 부동산</span></a></div></li><li class="dd"><a href="../../#channel" aria-haspopup="true">채널<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="../../channel/naver-influencer/"><b>Naver Influencer</b><span>네이버 인플루언서</span></a><a href="../../channel/naver-viral/"><b>Naver Viral</b><span>블로그 · 카페</span></a><a href="../../channel/instagram/"><b>Instagram</b><span>피드 · 릴스</span></a><a href="../../channel/youtube/"><b>YouTube</b><span>PPL · 쇼츠</span></a><a href="../../channel/offline/"><b>Offline</b><span>현장 · 행사</span></a><a href="../../channel/daangn/"><b>Daangn</b><span>당근마켓</span></a></div></li><li><a href="../../#flow">진행안내</a></li></ul>
     <a class="btn dark sm" href="#contact">문의하기</a>
   </div>
 </nav>
@@ -278,10 +278,10 @@ footer small{font-size:11px;color:#a2a4aa}
       <h2>행사 · 팝업 인플루언서<br>자주 묻는 질문</h2>
     </div>
     <div class="qa rv">
-      <details open><summary>행사 전에 미리 홍보할 수 있나요?</summary><p>네. 사전 바이럴 블로그 기자단을 통해 오픈 전부터 행사 일정과 장소, 볼거리를 담은 콘텐츠를 배포합니다. 검색하는 순간 행사 정보가 보이도록 준비합니다.</p></details>
-      <details><summary>인플루언서가 행사 당일에 직접 오나요?</summary><p>네. 인플루언서를 행사에 초청해 현장을 직접 경험하고 방문 리뷰를 남기도록 진행합니다. 초청 일정과 현장 동선은 상담 후 함께 조율합니다.</p></details>
-      <details><summary>지자체 축제나 지역 행사도 진행할 수 있나요?</summary><p>네. 지자체 축제와 지역 행사도 진행합니다. 축제가 열리는 지역을 함께 담는 방문 후기와 사전 바이럴로 행사와 지역을 함께 알립니다.</p></details>
-      <details><summary>검색 상위 노출이 보장되나요?</summary><p>검색 노출 순위는 네이버의 자체 기준으로 결정되기 때문에 보장해 드릴 수는 없습니다. 대신 행사명과 지역 키워드에 맞는 콘텐츠를 준비해 노출 가능성을 높이는 방향으로 제안드립니다.</p></details>
+      <details open><summary>행사 전에 미리 홍보할 수 있나요?</summary><p>네. 사전 바이럴 블로그 기자단을 통해 오픈 전부터 행사 일정과 장소, 볼거리를 담은 콘텐츠를 배포합니다.<br>검색하는 순간 행사 정보가 보이도록 준비합니다.</p></details>
+      <details><summary>인플루언서가 행사 당일에 직접 오나요?</summary><p>네. 인플루언서를 행사에 초청해 현장을 직접 경험하고 방문 리뷰를 남기도록 진행합니다.<br>초청 일정과 현장 동선은 상담 후 함께 조율합니다.</p></details>
+      <details><summary>지자체 축제나 지역 행사도 진행할 수 있나요?</summary><p>네. 지자체 축제와 지역 행사도 진행합니다.<br>축제가 열리는 지역을 함께 담는 방문 후기와 사전 바이럴로 행사와 지역을 함께 알립니다.</p></details>
+      <details><summary>검색 상위 노출이 보장되나요?</summary><p>검색 노출 순위는 네이버의 자체 기준으로 결정되기 때문에 보장해 드릴 수는 없습니다.<br>대신 행사명과 지역 키워드에 맞는 콘텐츠를 준비해 노출 가능성을 높이는 방향으로 제안드립니다.</p></details>
       <details><summary>진행은 어떤 순서로 이루어지나요?</summary><p>브랜드 상담 → 견적 및 실행안 전달 → 인플루언서 섭외와 콘텐츠 가이드 세팅 → 일정에 맞춘 집행 → 결과 리포트 공유 순서로 진행됩니다.</p></details>
     </div>
   </div>
@@ -334,17 +334,22 @@ const gap=()=>parseFloat(getComputedStyle(r).columnGap)||16,step=()=>base[0].off
 const center=el=>{r.scrollLeft=el.offsetLeft+el.offsetWidth/2-r.clientWidth/2};
 const start=()=>center(base.find(c=>c.classList.contains('cur'))||base[0]);
 const wrap=()=>{const s=set(),mid=r.scrollLeft+r.clientWidth/2,lo=base[0].offsetLeft,hi=lo+s;if(mid<lo)r.scrollLeft+=s;else if(mid>=hi)r.scrollLeft-=s};
-let t;r.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(wrap,140)},{passive:true});
+let t;r.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(!dn&&!r.classList.contains('drag'))wrap()},140)},{passive:true});
 p.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});x.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});
 r.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();p.click()}if(e.key==='ArrowRight'){e.preventDefault();x.click()}});
 let rw=r.clientWidth;addEventListener('resize',()=>{if(r.clientWidth!==rw){rw=r.clientWidth;start()}});
-let dn=false,sx=0,sl=0,mv=false;
-r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dn=true;mv=false;sx=e.clientX;sl=r.scrollLeft});
-addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx;if(!mv&&Math.abs(dx)>5){mv=true;r.classList.add('drag')}if(mv)r.scrollLeft=sl-dx});
-addEventListener('pointerup',()=>{if(!dn)return;dn=false;if(!mv)return;const m=r.scrollLeft+r.clientWidth/2;let b=null,bd=1e9;for(const c of r.children){const d=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(d<bd){bd=d;b=c}}r.scrollTo({left:b.offsetLeft+b.offsetWidth/2-r.clientWidth/2,behavior:'smooth'});setTimeout(()=>r.classList.remove('drag'),450)});
+let dn=false,sx=0,sl=0,mv=false,pid=0,lx=0,lt=0,v=0;
+r.querySelectorAll('a,img').forEach(el=>el.setAttribute('draggable','false'));
+const near=pos=>{const m=pos+r.clientWidth/2;let b=null,bd=1e9;for(const c of r.children){const d=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(d<bd){bd=d;b=c}}return b};
+r.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;dn=true;mv=false;pid=e.pointerId;sx=lx=e.clientX;lt=e.timeStamp;v=0;sl=r.scrollLeft});
+r.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx;if(!mv&&Math.abs(dx)>4){mv=true;r.classList.add('drag');try{r.setPointerCapture(pid)}catch(_){}}if(!mv)return;e.preventDefault();const dt=e.timeStamp-lt;if(dt>0)v=.7*v+.3*((e.clientX-lx)/dt);lx=e.clientX;lt=e.timeStamp;r.scrollLeft=sl-dx});
+const end=()=>{if(!dn)return;dn=false;if(!mv)return;const proj=r.scrollLeft-Math.max(-2.4,Math.min(2.4,v))*260;const c=near(proj);r.scrollTo({left:c.offsetLeft+c.offsetWidth/2-r.clientWidth/2,behavior:'smooth'});setTimeout(()=>{r.classList.remove('drag');wrap()},520)};
+r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end);r.addEventListener('lostpointercapture',end);
 r.addEventListener('click',e=>{if(mv){e.preventDefault();e.stopPropagation();mv=false}},true);
 r.addEventListener('dragstart',e=>e.preventDefault());
-start();requestAnimationFrame(start);document.fonts&&document.fonts.ready.then(start)})();
+const fx=()=>{const m=r.scrollLeft+r.clientWidth/2,st=step(),W=base[0].offsetWidth;for(const c of r.children){const t=(c.offsetLeft+c.offsetWidth/2-m)/st,a=Math.min(Math.abs(t),1);c.style.transform=`translateX(${(-Math.sign(t)*a*W*(r.clientWidth<700?.06:.14)).toFixed(1)}px) scale(${(1.1-.2*a).toFixed(3)})`;c.style.zIndex=10-Math.round(Math.abs(t));c.style.opacity=(1-.28*a).toFixed(2);c.classList.toggle('mid',Math.abs(t)<.5)}};
+let fq=0;r.addEventListener('scroll',()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fx()})},{passive:true});addEventListener('resize',fx);
+start();fx();requestAnimationFrame(()=>{start();fx()});document.fonts&&document.fonts.ready.then(start)})();
 </script>
 </body>
 </html>
