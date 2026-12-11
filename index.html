@@ -50,6 +50,20 @@ nav ul a{display:block;padding:7px 13px;border-radius:999px;transition:backgroun
 nav .btn.dark{background:linear-gradient(180deg,rgba(130,200,248,.42),rgba(0,107,177,.42));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,107,177,.22);transition:background .3s,box-shadow .3s;color:#fff;min-height:34px;padding:0 16px;font-size:13px}
 nav .btn.dark:hover{background:linear-gradient(180deg,rgba(150,212,250,.6),rgba(0,107,177,.6));box-shadow:0 6px 22px rgba(0,107,177,.35);color:#fff}
 nav ul a:hover{color:#fff;background:rgba(255,255,255,.08)}
+/* category dropdown in the top menu */
+nav .dd{position:relative}
+nav .dd>a{display:flex;align-items:center;gap:4px}
+nav .dd>a svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+nav .dd:hover>a svg,nav .dd:focus-within>a svg{transform:rotate(180deg)}
+nav .ddm{position:absolute;top:100%;left:50%;min-width:236px;padding:8px;margin-top:12px;border-radius:18px;background:rgba(18,19,22,.86);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .25s}
+nav .ddm::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+nav .dd:hover .ddm,nav .dd:focus-within .ddm{opacity:1;visibility:visible;transform:translate(-50%,0)}
+nav .ddm a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 14px;border-radius:12px;color:rgba(255,255,255,.78);white-space:nowrap;transition:background .2s,color .2s}
+nav .ddm a b{font:600 14px/1.2 Poppins,sans-serif;letter-spacing:-.01em}
+nav .ddm a span{font-size:12px;color:rgba(255,255,255,.45)}
+nav .ddm a:hover,nav .ddm a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+nav .ddm a.on{background:linear-gradient(120deg,rgba(0,107,177,.55),rgba(74,168,232,.35));color:#fff}
+nav .ddm a.on span{color:rgba(255,255,255,.75)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
 .btn.dark{background:var(--ink);color:#fff}
 .btn.dark:hover{background:var(--blue)}
@@ -227,6 +241,30 @@ footer small{font-size:11px;color:#a2a4aa}
 @media(max-width:600px){.step{border-top:0;padding-top:0}.steps{row-gap:26px}.step+.step::before{content:"↓";display:block;font:200 22px/1 Poppins,sans-serif;color:rgba(255,255,255,.28);margin:0 0 18px}.flow h2{font-size:clamp(20px,6.6vw,30px);white-space:nowrap}.cta .big{font-size:clamp(28px,8.6vw,36px)}.step{text-align:center}.val{text-align:center}.strong.band{padding-top:48px;padding-bottom:40px}.row>h3,.row>div{text-align:center}.row ul{justify-self:center;text-align:center}.row li{justify-content:center}.row{padding-top:56px;padding-bottom:36px;gap:18px}.strong .more{font-size:9px;margin-top:16px}.cta .txt{padding-top:72px;padding-bottom:72px}.cta h2{margin-bottom:36px}footer.band{padding-block:20px calc(16px + env(safe-area-inset-bottom,0px))}footer .in{gap:0}footer p{font-size:12px;margin-top:2px}footer .fmeta{font-size:12px;gap:1px}footer small{font-size:10px}br.m{display:inline}body{font-size:14px}.intro p{font-size:14.5px}.about p{font-size:14.5px}.val p,.step p,.row p,.strong .head>p,.more{font-size:13.5px}.row li{font-size:13.5px}.row h4{font-size:17px}.val h3,.step h3{font-size:16.5px}.cta h2{font-size:17px}.row ul{margin-top:4px}h1{font-size:clamp(34px,11.5vw,56px)}.row{grid-template-columns:minmax(0,1fr)}.grid,.formats{grid-template-columns:minmax(0,1fr)}.col,.col+.col{padding:20px 0 4px;border-left:0}.col+.col{border-top:1px solid var(--rule)}.fmt,.fmt:nth-child(even){padding:20px 0;border-left:0}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:780px){.hero .txt p:not(.typer){font-size:clamp(12px,calc((100vw - 80px)/20.3),17px)}.hero .typer small{font-size:clamp(11px,calc((100vw - 80px)/22.7),15px)}.hero .typer strong{font-size:clamp(15px,calc((100vw - 80px)/14.6),24px);white-space:nowrap;min-height:1.3em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.strong::before,.chan::before,.about::before,.flow::before,.endwrap::before{animation:none}.glow i{animation:none}.marq .track,.caret{animation:none}.js .rv,.collage figure,.collage img{transition:none}}
+/* type scale: same role, same size and weight (main page + subpages) */
+@media(min-width:601px){
+.kicker,.about .kicker,.flow .kicker,.more .kicker,.faq .kicker{font-size:14px;font-weight:600}
+h2,.more h2,.flow h2{font-size:clamp(28px,3.2vw,40px);font-weight:800}
+.cta h2{font-size:clamp(20px,2vw,26px);font-weight:500}
+.cta .big{font-size:clamp(30px,3.8vw,48px)}
+.intro p,.about p,.head p:not(.kicker),.strong .head p:not(.kicker),.hero .lead{font-size:15px;font-weight:400;line-height:1.8}
+.val h3,.row h4,.svc .row h3,.card h3,.step h3{font-size:19px;font-weight:700}
+.faq summary{font-size:17px;font-weight:700}
+.val p,.row p,.svc .row p,.card p,.step p,.faq p:not(.kicker),.row li{font-size:15px;font-weight:400}
+.step b,.card b,.row .no{font-size:13px;font-weight:600}
+}
+@media(max-width:600px){
+.kicker,.about .kicker,.flow .kicker,.more .kicker,.faq .kicker{font-size:13px;font-weight:600}
+h2,.more h2,.flow h2{font-size:clamp(22px,6.4vw,28px);font-weight:800}
+.cta h2{font-size:17px;font-weight:500}
+.cta .big{font-size:clamp(28px,8.6vw,36px)}
+.intro p,.about p,.head p:not(.kicker),.strong .head p:not(.kicker),.hero .lead{font-size:14.5px;font-weight:400;line-height:1.8}
+.val h3,.row h4,.svc .row h3,.card h3,.step h3{font-size:17px;font-weight:700}
+.faq summary{font-size:16px;font-weight:700}
+.val p,.row p,.svc .row p,.card p,.step p,.faq p:not(.kicker){font-size:14.5px;font-weight:400}
+.row li{font-size:14px}
+.step b,.card b,.row .no{font-size:12.5px;font-weight:600}
+}
 </style>
 </head>
 <body>
@@ -236,8 +274,8 @@ footer small{font-size:11px;color:#a2a4aa}
     <a class="logo" href="#top"><img src="fitpong-img/logo-white.png" alt="FITPONG"></a>
     <ul>
       <li><a href="#about">핏퐁 소개</a></li>
-      <li><a href="#campaign">카테고리</a></li>
-      <li><a href="#channel">채널</a></li>
+      <li class="dd"><a href="#campaign" aria-haspopup="true">카테고리<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="category/beauty/"><b>Beauty</b><span>뷰티</span></a><a href="category/travel/"><b>Travel</b><span>여행 · 관광</span></a><a href="category/food/"><b>Food &amp; F&amp;B</b><span>식품 · 맛집</span></a><a href="category/event/"><b>Event</b><span>팝업 · 축제 · 행사</span></a><a href="category/culture-pet/"><b>Culture &amp; Pet</b><span>공연 · 전시 · 펫</span></a><a href="category/real-estate/"><b>Real Estate</b><span>분양 · 부동산</span></a></div></li>
+      <li class="dd"><a href="#channel" aria-haspopup="true">채널<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="channel/naver-influencer/"><b>Naver Influencer</b><span>네이버 인플루언서</span></a><a href="channel/naver-viral/"><b>Naver Viral</b><span>블로그 · 카페</span></a><a href="channel/instagram/"><b>Instagram</b><span>피드 · 릴스</span></a><a href="channel/youtube/"><b>YouTube</b><span>PPL · 쇼츠</span></a><a href="channel/offline/"><b>Offline</b><span>현장 · 행사</span></a><a href="channel/daangn/"><b>Daangn</b><span>당근마켓</span></a></div></li>
       <li><a href="#flow">진행안내</a></li>
     </ul>
     <a class="btn dark sm" href="#contact">문의하기</a>
