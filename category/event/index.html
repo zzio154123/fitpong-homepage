@@ -407,7 +407,7 @@ const end=()=>{if(!dn)return;dn=false;if(!mv)return;const proj=r.scrollLeft-Math
 r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end);r.addEventListener('lostpointercapture',end);
 r.addEventListener('click',e=>{if(mv){e.preventDefault();e.stopPropagation();mv=false}},true);
 r.addEventListener('dragstart',e=>e.preventDefault());
-const fx=()=>{const m=r.scrollLeft+r.clientWidth/2,st=step(),W=base[0].offsetWidth;for(const c of r.children){const t=(c.offsetLeft+c.offsetWidth/2-m)/st,a=Math.min(Math.abs(t),1);c.style.transform=`translateX(${(-Math.sign(t)*a*W*(r.clientWidth<700?.06:.14)).toFixed(1)}px) scale(${(1.1-.2*a).toFixed(3)})`;c.style.zIndex=10-Math.round(Math.abs(t));c.style.opacity=(1-.28*a).toFixed(2);c.classList.toggle('mid',Math.abs(t)<.5)}};
+const fx=()=>{const m=r.scrollLeft+r.clientWidth/2,st=step(),W=base[0].offsetWidth;for(const c of r.children){const t=(c.offsetLeft+c.offsetWidth/2-m)/st,u=Math.abs(t),a=Math.min(u,1),off=u<=1?.1*W*u*(1-u):-.1*W*(u-1);c.style.transform=`translateX(${(Math.sign(t)*off).toFixed(1)}px) scale(${(1.1-.2*a).toFixed(3)})`;c.style.zIndex=10-Math.round(Math.abs(t));c.style.opacity=(1-.28*a).toFixed(2);c.classList.toggle('mid',Math.abs(t)<.5)}};
 let fq=0;r.addEventListener('scroll',()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fx()})},{passive:true});addEventListener('resize',fx);
 start();fx();requestAnimationFrame(()=>{start();fx()});document.fonts&&document.fonts.ready.then(start)})();
 </script>
