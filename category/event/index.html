@@ -143,7 +143,7 @@ h2{font-size:clamp(24px,2.9vw,36px);line-height:1.28;letter-spacing:-.035em;font
 .arrows svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .arrows button:hover{background:var(--ink);color:#fff}
 .arrows button:disabled{opacity:.3;cursor:default;background:rgba(14,14,16,.06);color:var(--ink)}
-.rail{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:40px 56px;margin-inline:calc(50% - 50vw);overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rail{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:none;scrollbar-width:none;padding-block:40px 56px;margin-inline:calc(50% - 50vw);overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .rail::-webkit-scrollbar{display:none}
 .rail{cursor:grab;-webkit-user-select:none;user-select:none}.rail.drag{scroll-snap-type:none;cursor:grabbing}
 .cat{flex:0 0 clamp(240px,24vw,330px);scroll-snap-align:center;background:#0f1012;color:#f5f5f3;border-radius:20px;padding:28px 26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate;transform-origin:center;will-change:transform;transition:box-shadow .35s}
@@ -394,16 +394,19 @@ const gap=()=>parseFloat(getComputedStyle(r).columnGap)||16,step=()=>base[0].off
 const center=el=>{r.scrollLeft=el.offsetLeft+el.offsetWidth/2-r.clientWidth/2};
 const start=()=>center(base.find(c=>c.classList.contains('cur'))||base[0]);
 const wrap=()=>{const s=set(),mid=r.scrollLeft+r.clientWidth/2,lo=base[0].offsetLeft,hi=lo+s;if(mid<lo)r.scrollLeft+=s;else if(mid>=hi)r.scrollLeft-=s};
-let t;r.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(!dn&&!r.classList.contains('drag'))wrap()},140)},{passive:true});
-p.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});x.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});
+let anim=0;const glide=to=>{cancelAnimationFrame(anim);r.classList.add('drag');const S=set(),mx=r.scrollWidth-r.clientWidth;while(to>mx-1){r.scrollLeft-=S;to-=S}while(to<1){r.scrollLeft+=S;to+=S}const from=r.scrollLeft,d=to-from,dur=Math.min(650,Math.max(260,Math.abs(d)*.55)),t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);r.scrollLeft=from+d*e;if(k<1)anim=requestAnimationFrame(tick);else{anim=0;wrap();r.classList.remove('drag')}};anim=requestAnimationFrame(tick)};
+const toCard=c=>c.offsetLeft+c.offsetWidth/2-r.clientWidth/2;
+let t,tch=false;r.addEventListener('touchstart',()=>{tch=true;if(anim){cancelAnimationFrame(anim);anim=0}},{passive:true});r.addEventListener('touchend',()=>{tch=false;r.dispatchEvent(new Event('scroll'))},{passive:true});
+r.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(dn||anim||tch)return;wrap();const to=toCard(near(r.scrollLeft));if(Math.abs(to-r.scrollLeft)>1)glide(to)},140)},{passive:true});
+p.onclick=()=>glide(toCard(near(r.scrollLeft-step())));x.onclick=()=>glide(toCard(near(r.scrollLeft+step())));
 r.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();p.click()}if(e.key==='ArrowRight'){e.preventDefault();x.click()}});
 let rw=r.clientWidth;addEventListener('resize',()=>{if(r.clientWidth!==rw){rw=r.clientWidth;start()}});
 let dn=false,sx=0,sl=0,mv=false,pid=0,lx=0,lt=0,v=0;
 r.querySelectorAll('a,img').forEach(el=>el.setAttribute('draggable','false'));
 const near=pos=>{const m=pos+r.clientWidth/2;let b=null,bd=1e9;for(const c of r.children){const d=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(d<bd){bd=d;b=c}}return b};
-r.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;dn=true;mv=false;pid=e.pointerId;sx=lx=e.clientX;lt=e.timeStamp;v=0;sl=r.scrollLeft});
+r.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;if(anim){cancelAnimationFrame(anim);anim=0}dn=true;mv=false;pid=e.pointerId;sx=lx=e.clientX;lt=e.timeStamp;v=0;sl=r.scrollLeft});
 r.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx;if(!mv&&Math.abs(dx)>4){mv=true;r.classList.add('drag');try{r.setPointerCapture(pid)}catch(_){}}if(!mv)return;e.preventDefault();const dt=e.timeStamp-lt;if(dt>0)v=.7*v+.3*((e.clientX-lx)/dt);lx=e.clientX;lt=e.timeStamp;r.scrollLeft=sl-dx});
-const end=()=>{if(!dn)return;dn=false;if(!mv)return;const proj=r.scrollLeft-Math.max(-2.4,Math.min(2.4,v))*260;const c=near(proj);r.scrollTo({left:c.offsetLeft+c.offsetWidth/2-r.clientWidth/2,behavior:'smooth'});setTimeout(()=>{r.classList.remove('drag');wrap()},520)};
+const end=()=>{if(!dn)return;dn=false;if(!mv){if(r.classList.contains('drag'))glide(toCard(near(r.scrollLeft)));return}const proj=r.scrollLeft-Math.max(-2.4,Math.min(2.4,v))*260;glide(toCard(near(proj)))};
 r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end);r.addEventListener('lostpointercapture',end);
 r.addEventListener('click',e=>{if(mv){e.preventDefault();e.stopPropagation();mv=false}},true);
 r.addEventListener('dragstart',e=>e.preventDefault());
