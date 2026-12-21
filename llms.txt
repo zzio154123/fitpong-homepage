@@ -37,3 +37,9 @@
 ## English summary
 
 FITPONG is a Korean influencer marketing agency that runs campaigns end to end: booking nano/micro influencers and official Naver influencers, Naver blog and cafe viral campaigns, Instagram and YouTube collaborations, offline event and pop-up store visits, and Daangn (local community app) brand channels. Contact: fitpong@naver.com.
+
+## Other languages
+
+- [English](https://www.fitpong.co.kr/en/): FITPONG is a Korean influencer marketing agency. We source Naver influencers, bloggers, Instagram and YouTube creators and run influencer campaigns in Korea.
+- [日本語](https://www.fitpong.co.kr/ja/): FITPONGは韓国のインフルエンサーマーケティング代理店です。NAVERインフルエンサー・ブロガー、Instagram・YouTubeクリエイターのキャスティングから韓国での口コミ施策まで実行します。
+- [简体中文](https://www.fitpong.co.kr/zh/): FITPONG是韩国网红营销代理公司，提供NAVER达人、博主、Instagram与YouTube创作者邀约，并在韩国执行种草与口碑营销。
