@@ -342,6 +342,36 @@ footer.band{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 /* phones only: the last question closes the section */
 .faq.band{padding-bottom:0}.faq .qa details:last-child{border-bottom:0}}
 /* spacing:end */
+/* menu:start */
+nav .mbtn,nav .mcta{display:none}
+@media(max-width:780px){
+nav.mopen{transform:none;opacity:1}
+nav .in{position:relative;gap:4px;background:rgba(18,19,22,.62)}
+nav .in>.btn.dark{display:none}
+nav .lang{margin:0 0 0 auto}
+nav .lang>button{white-space:nowrap}
+nav .mbtn{appearance:none;-webkit-appearance:none;display:grid;place-content:center;gap:5px;width:46px;height:38px;padding:0;border:0;border-radius:999px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+nav .mbtn i{display:block;width:19px;height:1.8px;border-radius:2px;background:#fff;transition:transform .3s,opacity .2s}
+nav.mopen .mbtn i:nth-child(1){transform:translateY(6.8px) rotate(45deg)}
+nav.mopen .mbtn i:nth-child(2){opacity:0}
+nav.mopen .mbtn i:nth-child(3){transform:translateY(-6.8px) rotate(-45deg)}
+nav.mopen ul{display:block;position:absolute;top:calc(100% + 10px);left:-1px;right:-1px;margin:0;padding:10px;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;border-radius:24px;background:#141518;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:16px;color:rgba(255,255,255,.88);animation:mdrop .28s cubic-bezier(.2,.8,.2,1)}
+nav ul>li>a{padding:13px 16px;border-radius:14px}
+nav .dd>a{justify-content:space-between}
+nav .dd>a svg{width:17px;height:17px}
+nav .dd:hover>a svg,nav .dd:focus-within>a svg{transform:none}
+nav .dd.open>a svg{transform:rotate(180deg)}
+nav .dd .ddm,nav .dd:hover .ddm,nav .dd:focus-within .ddm{display:none;position:static;min-width:0;margin:0 0 6px;padding:0 0 0 8px;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:1;visibility:visible;transform:none;transition:none}
+nav .dd.open .ddm{display:block}
+nav .dd .ddm a{padding:11px 12px;white-space:normal}
+nav .dd .ddm a span{text-align:right;color:rgba(255,255,255,.6)}
+nav .mcta{display:block;margin-top:8px}
+nav .mcta a{text-align:center;font-weight:700;color:#fff;background:linear-gradient(180deg,rgba(74,168,232,.75),rgba(0,107,177,.85))}
+}
+@media(min-width:781px) and (max-width:860px){nav .in{gap:14px}nav ul>li>a{padding:7px 5px}nav .lang>button{white-space:nowrap}}
+@keyframes mdrop{from{opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){nav.mopen ul{animation:none}}
+/* menu:end */
 </style>
 </head>
 <body>
@@ -349,14 +379,15 @@ footer.band{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 <nav class="hide">
   <div class="in">
     <a class="logo" href="#top"><img src="fitpong-img/logo-white.png" alt="FITPONG"></a>
-    <ul>
+    <ul id="mnav">
       <li><a href="#about">핏퐁 소개</a></li>
       <li class="dd"><a href="#campaign" aria-haspopup="true">카테고리<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="category/beauty/"><b>Beauty</b><span>뷰티</span></a><a href="category/travel/"><b>Travel</b><span>여행 · 관광</span></a><a href="category/food/"><b>Food &amp; F&amp;B</b><span>식품 · 맛집</span></a><a href="category/event/"><b>Event</b><span>팝업 · 축제 · 행사</span></a><a href="category/culture-pet/"><b>Culture &amp; Pet</b><span>공연 · 전시 · 펫</span></a><a href="category/real-estate/"><b>Real Estate</b><span>분양 · 부동산</span></a></div></li>
-      <li class="dd"><a href="#channel" aria-haspopup="true">채널<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="channel/naver-influencer/"><b>Naver Influencer</b><span>네이버 인플루언서</span></a><a href="channel/naver-viral/"><b>Naver Viral</b><span>블로그 · 카페</span></a><a href="channel/instagram/"><b>Instagram</b><span>피드 · 릴스</span></a><a href="channel/youtube/"><b>YouTube</b><span>PPL · 쇼츠</span></a><a href="channel/offline/"><b>Offline</b><span>현장 · 행사</span></a><a href="channel/daangn/"><b>Daangn</b><span>당근마켓</span></a></div></li>
+      <li class="dd"><a href="#channel" aria-haspopup="true">채널<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="channel/naver-influencer/"><b>Naver Influencer</b><span>네이버 인플루언서</span></a><a href="channel/naver-viral/"><b>Naver Viral</b><span>블로그 · 카페 · 클립</span></a><a href="channel/instagram/"><b>Instagram</b><span>피드 · 릴스</span></a><a href="channel/youtube/"><b>YouTube</b><span>PPL · 쇼츠</span></a><a href="channel/offline/"><b>Offline</b><span>현장 · 행사</span></a><a href="channel/daangn/"><b>Daangn</b><span>당근마켓</span></a></div></li>
       <li><a href="#flow">진행안내</a></li><li><a href="column/">인사이트</a></li>
-    </ul>
+    <li class="mcta"><a href="#contact">문의하기</a></li></ul>
     <div class="lang"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>KO</button><div class="ddm" role="menu"><a href="" hreflang="ko" lang="ko" class="on" aria-current="true"><b>KO</b><span>한국어</span></a><a href="en/" hreflang="en" lang="en"><b>EN</b><span>English</span></a><a href="ja/" hreflang="ja" lang="ja"><b>JA</b><span>日本語</span></a><a href="zh/" hreflang="zh-Hans" lang="zh-Hans"><b>中文</b><span>简体中文</span></a></div></div>
     <a class="btn dark sm" href="#contact">문의하기</a>
+    <button type="button" class="mbtn" aria-label="메뉴" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
 </nav>
 
@@ -440,7 +471,7 @@ footer.band{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
       <p>채널마다 다른 노출 구조와 콘텐츠 반응을 이해하고,<br>브랜드가 닿아야 할 곳에 맞춰 채널을 조합해<br>가장 효과적인 확산 방식으로 실행합니다.</p>
     </div>
     <div class="grouphd"><a class="gl" href="channel/naver-influencer/" aria-label="채널별 상세 페이지 보기"><span>By Channel</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
-    <div id="rowsCh"><div class="row"><h3><a href="channel/naver-influencer/">Naver<br>Influencer</a></h3><div><h4>네이버 공식 인플루언서 섭외</h4><p>검색 결과 상단에 노출되는 네이버 인플루언서를<br>카테고리별로 섭외합니다.</p></div><ul><li>뷰티 · 여행 · 푸드 · 공연전시/컬쳐 · 펫</li><li>카테고리 특화 섭외</li><li>키워드 챌린지</li></ul></div><div class="row"><h3><a href="channel/naver-viral/">Naver Viral</a></h3><div><h4>블로그 · 카페 바이럴</h4><p>검색하는 순간 브랜드 이야기가 보이도록<br>블로그와 카페를 채웁니다.</p></div><ul><li>블로그 체험단 운영</li><li>맘카페 / 커뮤니티 카페 침투 바이럴</li><li>최적화 블로그 기자단 운영</li><li>네이버 클립 체험단 운영</li></ul></div><div class="row"><h3><a href="channel/instagram/">Instagram</a></h3><div><h4>피드 · 릴스</h4><p>식품과 뷰티 제품 리뷰, 맛집 숏폼에 특화된<br>인스타그램 바이럴입니다.</p></div><ul><li>뷰티 특화 나노 · 마이크로 인플루언서 섭외</li><li>피드 / 릴스 제품 체험단 시딩</li><li>맛집 숏폼 촬영 + 바이럴 패키지</li></ul></div><div class="row"><h3><a href="channel/youtube/">YouTube</a></h3><div><h4>PPL · 쇼츠</h4><p>브랜드와 결이 맞는 채널을 찾아<br>영상으로 알립니다.</p></div><ul><li>유튜브 PPL 협찬</li><li>유튜브 쇼츠 체험단</li></ul></div><div class="row"><h3><a href="channel/offline/">Offline</a></h3><div><h4>현장 · 행사</h4><p>브랜드 행사와 팝업, 지자체 축제에<br>인플루언서를 연결합니다.</p></div><ul><li>현장 방문 인플루언서 섭외</li><li>행사 사전 바이럴 (언론보도 / 블로그 기자단)</li></ul></div><div class="row"><h3><a href="channel/daangn/">Daangn</a></h3><div><h4>당근마켓</h4><p>동네 이웃에게 닿는 브랜드 채널을<br>세팅하고 운영합니다.</p></div><ul><li>브랜드 채널 세팅</li><li>소식 발행</li></ul></div></div>
+    <div id="rowsCh"><div class="row"><h3><a href="channel/naver-influencer/">Naver<br>Influencer</a></h3><div><h4>네이버 공식 인플루언서 섭외</h4><p>검색 결과 상단에 노출되는 네이버 인플루언서를<br>카테고리별로 섭외합니다.</p></div><ul><li>뷰티 · 여행 · 푸드 · 공연전시/컬쳐 · 펫</li><li>카테고리 특화 섭외</li><li>키워드 챌린지</li></ul></div><div class="row"><h3><a href="channel/naver-viral/">Naver Viral</a></h3><div><h4>블로그 · 카페 · 클립 바이럴</h4><p>검색하는 순간 브랜드 이야기가 보이도록<br>블로그와 카페를 채웁니다.</p></div><ul><li>블로그 체험단 운영</li><li>맘카페 / 커뮤니티 카페 침투 바이럴</li><li>최적화 블로그 기자단 운영</li><li>네이버 클립 체험단 운영</li></ul></div><div class="row"><h3><a href="channel/instagram/">Instagram</a></h3><div><h4>피드 · 릴스</h4><p>식품과 뷰티 제품 리뷰, 맛집 숏폼에 특화된<br>인스타그램 바이럴입니다.</p></div><ul><li>뷰티 특화 나노 · 마이크로 인플루언서 섭외</li><li>피드 / 릴스 제품 체험단 시딩</li><li>맛집 숏폼 촬영 + 바이럴 패키지</li></ul></div><div class="row"><h3><a href="channel/youtube/">YouTube</a></h3><div><h4>PPL · 쇼츠</h4><p>브랜드와 결이 맞는 채널을 찾아<br>영상으로 알립니다.</p></div><ul><li>유튜브 PPL 협찬</li><li>유튜브 쇼츠 체험단</li></ul></div><div class="row"><h3><a href="channel/offline/">Offline</a></h3><div><h4>현장 · 행사</h4><p>브랜드 행사와 팝업, 지자체 축제에<br>인플루언서를 연결합니다.</p></div><ul><li>현장 방문 인플루언서 섭외</li><li>행사 사전 바이럴 (언론보도 / 블로그 기자단)</li></ul></div><div class="row"><h3><a href="channel/daangn/">Daangn</a></h3><div><h4>당근마켓</h4><p>동네 이웃에게 닿는 브랜드 채널을<br>세팅하고 운영합니다.</p></div><ul><li>브랜드 채널 세팅</li><li>소식 발행</li></ul></div></div>
   </div>
 </section>
 
@@ -563,6 +594,16 @@ if(!reduce){
 }
 (()=>{const n=document.querySelector("nav");let ly=scrollY,tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY,d=y-ly;if(Math.abs(d)>6){n.classList.toggle("hide",d>0);ly=y}if(y<140)n.classList.add("hide");tk=false})},{passive:true})})();
 </script>
-<script>(()=>{const l=document.querySelector('nav .lang');if(!l)return;const b=l.querySelector('button');b.addEventListener('click',e=>{e.stopPropagation();const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',e=>{if(!l.contains(e.target)){l.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();</script>
+<script>(()=>{const l=document.querySelector('nav .lang');if(!l)return;const b=l.querySelector('button');b.addEventListener('click',e=>{e.stopPropagation();const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',e=>{if(!l.contains(e.target)){l.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();
+/* menu:start */(()=>{const n=document.querySelector('nav'),b=n&&n.querySelector('.mbtn'),u=n&&n.querySelector('ul');if(!b)return;const q=matchMedia('(max-width:780px)');let y0=0;
+const dd=[...u.querySelectorAll('.dd')],fold=k=>dd.forEach(d=>{const o=d===k&&!d.classList.contains('open');d.classList.toggle('open',o);d.firstElementChild.setAttribute('aria-expanded',o)});
+const set=o=>{n.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);if(o)y0=scrollY;else fold()};
+b.addEventListener('click',()=>set(!n.classList.contains('mopen')));
+dd.forEach(d=>d.firstElementChild.addEventListener('click',e=>{if(q.matches){e.preventDefault();fold(d)}}));
+u.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.parentNode.classList.contains('dd'))set(false)});
+document.addEventListener('click',e=>{if(!u.contains(e.target)&&!b.contains(e.target)&&n.classList.contains('mopen'))set(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mopen')){set(false);b.focus()}});
+addEventListener('scroll',()=>{if(n.classList.contains('mopen')&&Math.abs(scrollY-y0)>120)set(false)},{passive:true});
+q.addEventListener('change',()=>set(false))})();/* menu:end */</script>
 </body>
 </html>

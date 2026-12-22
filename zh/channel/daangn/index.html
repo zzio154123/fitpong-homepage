@@ -269,6 +269,36 @@ footer.band{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 section.more.band{padding-bottom:clamp(16px,2.4vw,40px)}
 .xb.band{padding-block:clamp(44px,5vw,76px)}.xb ul{margin-top:28px}
 /* spacing:end */
+/* menu:start */
+nav .mbtn,nav .mcta{display:none}
+@media(max-width:780px){
+nav.mopen{transform:none;opacity:1}
+nav .in{position:relative;gap:4px;background:rgba(18,19,22,.62)}
+nav .in>.btn.dark{display:none}
+nav .lang{margin:0 0 0 auto}
+nav .lang>button{white-space:nowrap}
+nav .mbtn{appearance:none;-webkit-appearance:none;display:grid;place-content:center;gap:5px;width:46px;height:38px;padding:0;border:0;border-radius:999px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+nav .mbtn i{display:block;width:19px;height:1.8px;border-radius:2px;background:#fff;transition:transform .3s,opacity .2s}
+nav.mopen .mbtn i:nth-child(1){transform:translateY(6.8px) rotate(45deg)}
+nav.mopen .mbtn i:nth-child(2){opacity:0}
+nav.mopen .mbtn i:nth-child(3){transform:translateY(-6.8px) rotate(-45deg)}
+nav.mopen ul{display:block;position:absolute;top:calc(100% + 10px);left:-1px;right:-1px;margin:0;padding:10px;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;border-radius:24px;background:#141518;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:16px;color:rgba(255,255,255,.88);animation:mdrop .28s cubic-bezier(.2,.8,.2,1)}
+nav ul>li>a{padding:13px 16px;border-radius:14px}
+nav .dd>a{justify-content:space-between}
+nav .dd>a svg{width:17px;height:17px}
+nav .dd:hover>a svg,nav .dd:focus-within>a svg{transform:none}
+nav .dd.open>a svg{transform:rotate(180deg)}
+nav .dd .ddm,nav .dd:hover .ddm,nav .dd:focus-within .ddm{display:none;position:static;min-width:0;margin:0 0 6px;padding:0 0 0 8px;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:1;visibility:visible;transform:none;transition:none}
+nav .dd.open .ddm{display:block}
+nav .dd .ddm a{padding:11px 12px;white-space:normal}
+nav .dd .ddm a span{text-align:right;color:rgba(255,255,255,.6)}
+nav .mcta{display:block;margin-top:8px}
+nav .mcta a{text-align:center;font-weight:700;color:#fff;background:linear-gradient(180deg,rgba(74,168,232,.75),rgba(0,107,177,.85))}
+}
+@media(min-width:781px) and (max-width:860px){nav .in{gap:14px}nav ul>li>a{padding:7px 5px}nav .lang>button{white-space:nowrap}}
+@keyframes mdrop{from{opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){nav.mopen ul{animation:none}}
+/* menu:end */
 </style>
 </head>
 <body>
@@ -276,9 +306,10 @@ section.more.band{padding-bottom:clamp(16px,2.4vw,40px)}
 <nav>
   <div class="in">
     <a class="logo" href="../../"><img src="../../../fitpong-img/logo-white.png" alt="FITPONG 首页"></a>
-    <ul><li><a href="../../#about">关于我们</a></li><li class="dd"><a href="../../#campaign" aria-haspopup="true">业务类别<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="../../category/beauty/"><b>Beauty</b><span>美妆</span></a><a href="../../category/travel/"><b>Travel</b><span>旅游 · 观光</span></a><a href="../../category/food/"><b>Food &amp; F&amp;B</b><span>食品 · 餐饮</span></a><a href="../../category/event/"><b>Event</b><span>快闪 · 节庆 · 活动</span></a><a href="../../category/culture-pet/"><b>Culture &amp; Pet</b><span>演出 · 展览 · 宠物</span></a><a href="../../category/real-estate/"><b>Real Estate</b><span>楼盘 · 房地产</span></a></div></li><li class="dd"><a href="../../#channel" aria-current="page" aria-haspopup="true">推广渠道<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="../../channel/naver-influencer/"><b>Naver Influencer</b><span>NAVER 官方认证达人</span></a><a href="../../channel/naver-viral/"><b>Naver Viral</b><span>博客 · 社区</span></a><a href="../../channel/instagram/"><b>Instagram</b><span>图文 · Reels</span></a><a href="../../channel/youtube/"><b>YouTube</b><span>PPL植入 · Shorts</span></a><a href="../../channel/offline/"><b>Offline</b><span>现场 · 活动</span></a><a href="../../channel/daangn/" class="on" aria-current="page"><b>Daangn</b><span>Daangn（胡萝卜市场）</span></a></div></li><li><a href="../../#flow">合作流程</a></li><li><a href="../../column/">专栏</a></li></ul>
+    <ul id="mnav"><li><a href="../../#about">关于我们</a></li><li class="dd"><a href="../../#campaign" aria-haspopup="true">业务类别<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="../../category/beauty/"><b>Beauty</b><span>美妆</span></a><a href="../../category/travel/"><b>Travel</b><span>旅游 · 观光</span></a><a href="../../category/food/"><b>Food &amp; F&amp;B</b><span>食品 · 餐饮</span></a><a href="../../category/event/"><b>Event</b><span>快闪 · 节庆 · 活动</span></a><a href="../../category/culture-pet/"><b>Culture &amp; Pet</b><span>演出 · 展览 · 宠物</span></a><a href="../../category/real-estate/"><b>Real Estate</b><span>楼盘 · 房地产</span></a></div></li><li class="dd"><a href="../../#channel" aria-current="page" aria-haspopup="true">推广渠道<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm" role="menu"><a href="../../channel/naver-influencer/"><b>Naver Influencer</b><span>NAVER 官方认证达人</span></a><a href="../../channel/naver-viral/"><b>Naver Viral</b><span>博客 · 社区 · Clip</span></a><a href="../../channel/instagram/"><b>Instagram</b><span>图文 · Reels</span></a><a href="../../channel/youtube/"><b>YouTube</b><span>PPL植入 · Shorts</span></a><a href="../../channel/offline/"><b>Offline</b><span>现场 · 活动</span></a><a href="../../channel/daangn/" class="on" aria-current="page"><b>Daangn</b><span>Daangn（胡萝卜市场）</span></a></div></li><li><a href="../../#flow">合作流程</a></li><li><a href="../../column/">专栏</a></li><li class="mcta"><a href="#contact">联系我们</a></li></ul>
     <div class="lang"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>中文</button><div class="ddm" role="menu"><a href="../../../channel/daangn/" hreflang="ko" lang="ko"><b>KO</b><span>한국어</span></a><a href="../../../en/channel/daangn/" hreflang="en" lang="en"><b>EN</b><span>English</span></a><a href="../../../ja/channel/daangn/" hreflang="ja" lang="ja"><b>JA</b><span>日本語</span></a><a href="../../../zh/channel/daangn/" hreflang="zh-Hans" lang="zh-Hans" class="on" aria-current="true"><b>中文</b><span>简体中文</span></a></div></div>
     <a class="btn dark sm" href="#contact">联系我们</a>
+    <button type="button" class="mbtn" aria-label="菜单" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
 </nav>
 
@@ -377,7 +408,7 @@ section.more.band{padding-bottom:clamp(16px,2.4vw,40px)}
     </div>
     <div class="rail" id="rail">
       <a class="cat" href="../naver-influencer/"><div><div class="en">Naver Influencer</div><p class="ko">NAVER官方认证达人</p></div><span class="go">查看 →</span></a>
-      <a class="cat" href="../naver-viral/"><div><div class="en">Naver Viral</div><p class="ko">博客 · 社区</p></div><span class="go">查看 →</span></a>
+      <a class="cat" href="../naver-viral/"><div><div class="en">Naver Viral</div><p class="ko">博客 · 社区 · Clip</p></div><span class="go">查看 →</span></a>
       <a class="cat" href="../instagram/"><div><div class="en">Instagram</div><p class="ko">图文 · Reels</p></div><span class="go">查看 →</span></a>
       <a class="cat" href="../youtube/"><div><div class="en">YouTube</div><p class="ko">PPL植入 · Shorts</p></div><span class="go">查看 →</span></a>
       <a class="cat" href="../offline/"><div><div class="en">Offline</div><p class="ko">现场 · 活动</p></div><span class="go">查看 →</span></a>
@@ -442,6 +473,16 @@ const fx=()=>{const m=r.scrollLeft+r.clientWidth/2,st=step(),W=base[0].offsetWid
 let fq=0;r.addEventListener('scroll',()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fx()})},{passive:true});addEventListener('resize',fx);
 start();fx();requestAnimationFrame(()=>{start();fx()});document.fonts&&document.fonts.ready.then(start)})();
 </script>
-<script>(()=>{const l=document.querySelector('nav .lang');if(!l)return;const b=l.querySelector('button');b.addEventListener('click',e=>{e.stopPropagation();const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',e=>{if(!l.contains(e.target)){l.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();</script>
+<script>(()=>{const l=document.querySelector('nav .lang');if(!l)return;const b=l.querySelector('button');b.addEventListener('click',e=>{e.stopPropagation();const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',e=>{if(!l.contains(e.target)){l.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();
+/* menu:start */(()=>{const n=document.querySelector('nav'),b=n&&n.querySelector('.mbtn'),u=n&&n.querySelector('ul');if(!b)return;const q=matchMedia('(max-width:780px)');let y0=0;
+const dd=[...u.querySelectorAll('.dd')],fold=k=>dd.forEach(d=>{const o=d===k&&!d.classList.contains('open');d.classList.toggle('open',o);d.firstElementChild.setAttribute('aria-expanded',o)});
+const set=o=>{n.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);if(o)y0=scrollY;else fold()};
+b.addEventListener('click',()=>set(!n.classList.contains('mopen')));
+dd.forEach(d=>d.firstElementChild.addEventListener('click',e=>{if(q.matches){e.preventDefault();fold(d)}}));
+u.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.parentNode.classList.contains('dd'))set(false)});
+document.addEventListener('click',e=>{if(!u.contains(e.target)&&!b.contains(e.target)&&n.classList.contains('mopen'))set(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mopen')){set(false);b.focus()}});
+addEventListener('scroll',()=>{if(n.classList.contains('mopen')&&Math.abs(scrollY-y0)>120)set(false)},{passive:true});
+q.addEventListener('change',()=>set(false))})();/* menu:end */</script>
 </body>
 </html>
