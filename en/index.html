@@ -246,7 +246,7 @@ footer small{font-size:11px;color:#a2a4aa}
 .endwrap::before{background:radial-gradient(ellipse 60% 45% at 72% 78%,rgba(0,107,177,.30),transparent 72%),radial-gradient(ellipse 50% 38% at 38% 82%,rgba(0,107,177,.16),transparent 72%);-webkit-mask-image:linear-gradient(180deg,transparent 19%,#000 50%);mask-image:linear-gradient(180deg,transparent 19%,#000 50%)}
 /* main page FAQ (same look as subpage FAQ) */
 .faq{position:relative;isolation:isolate;color:var(--ink)}
-.faq.band{padding-bottom:0}.faq .qa details:last-child{border-bottom:0}.about::before,.endwrap::before{scale:1!important}
+.about::before,.endwrap::before{scale:1!important}
 .faq .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);align-items:start}
 .faq .head h2{margin:10px 0 0}.faq .kicker{color:var(--blue)}
 .qa{border-top:1px solid var(--rule)}.qa details{border-bottom:1px solid var(--rule)}
@@ -323,6 +323,27 @@ nav .lang .ddm a b{font-size:12.5px;min-width:30px}
 footer .flang{margin:6px 0 0;font-size:11.5px;color:rgba(0,0,0,.45)}
 footer .flang a{color:inherit;margin:0 3px}
 footer .flang a:hover{color:#006bb1}
+/* spacing:start */
+:root{--sec:clamp(52px,6.4vw,96px)}
+.band{padding-block:var(--sec)}
+footer.band{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
+/* wider than the screen and only drifting sideways, so its edge never shows */
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+.endwrap::before{inset:0 -18%!important;animation:drift 18s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.endwrap::before{animation:none}}
+.cta .txt{padding-block:clamp(56px,7vw,104px)}.cta .big{margin-bottom:26px}.cta h2{margin-bottom:32px}
+@media(max-width:600px){.steps{row-gap:16px}.step+.step::before{margin:0 0 12px}footer.band{padding-block:18px calc(16px + env(safe-area-inset-bottom,0px))}}
+.hero.band{padding-top:calc(clamp(48px,6vw,96px) + 16px);padding-bottom:0}
+.about .in:not(.vals)>div:last-child{padding-top:clamp(0px,3vw,48px)}.vals{margin-top:clamp(36px,4vw,60px)}
+.strong .head+.grouphd,.chan .head+.grouphd{margin-top:clamp(44px,5vw,76px)}
+.row{padding-block:clamp(30px,3.3vw,50px)}
+.strong.band,.chan.band{padding-bottom:clamp(24px,3.2vw,48px)}
+.flow h2{margin-bottom:clamp(40px,5vw,76px)}
+@media(max-width:780px){.about .in:not(.vals)>div:last-child{padding-top:0}}
+@media(max-width:600px){.strong.band{padding-top:48px;padding-bottom:20px}.chan.band{padding-bottom:20px}.row{padding-block:36px 24px;gap:14px}
+/* phones only: the last question closes the section */
+.faq.band{padding-bottom:0}.faq .qa details:last-child{border-bottom:0}}
+/* spacing:end */
 </style>
 </head>
 <body>
@@ -444,10 +465,9 @@ footer .flang a:hover{color:#006bb1}
 </section>
 <!-- column:start -->
 <style>
-.hcol{background:var(--black);color:#f5f5f3;position:relative;isolation:isolate;overflow:clip;padding-block:clamp(72px,9vw,128px) 0}
-.hcol li:last-child a{border-bottom:0}
+.hcol{background:var(--black);color:#f5f5f3;position:relative;isolation:isolate;overflow:clip;padding-block:var(--sec)}
 .hcol::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 40% 58% at 84% 26%,rgba(0,107,177,.46),rgba(0,107,177,.17) 50%,transparent),radial-gradient(ellipse 34% 50% at 10% 64%,rgba(0,107,177,.36),rgba(0,107,177,.13) 50%,transparent),radial-gradient(ellipse 28% 36% at 56% 82%,rgba(74,168,232,.2),rgba(74,168,232,.07) 50%,transparent)}
-.hcol .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-inline:max(5vw,16px,calc((100% - 1240px)/2));margin-bottom:clamp(36px,4.4vw,60px)}
+.hcol .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-inline:max(5vw,16px,calc((100% - 1240px)/2));margin-bottom:clamp(28px,3.2vw,46px)}
 .hcol .kicker{color:#4aa8e8}
 .hcol h2{margin:10px 0 0}
 .hcol .all{flex:none;font-weight:700;font-size:15px;color:#fff;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px;transition:color .3s}
@@ -459,7 +479,7 @@ footer .flang a:hover{color:#006bb1}
 .hcol li b{font-size:clamp(16px,1.5vw,20px);line-height:1.5;font-weight:700;letter-spacing:-.025em}
 .hcol li i{font-style:normal;color:#4aa8e8;font-size:20px;transition:transform .3s}
 .hcol li a:hover{background:rgba(255,255,255,.06)}.hcol li a:hover i{transform:translateX(6px)}
-@media(max-width:600px){.hcol .head{flex-direction:column;align-items:flex-start}.hcol li a{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.hcol li span{grid-column:1/-1}.hcol li span em{display:inline;margin-right:8px}}
+@media(max-width:600px){.hcol{padding-bottom:0}.hcol li:last-child a{border-bottom:0}.hcol .head{flex-direction:column;align-items:flex-start}.hcol li a{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.hcol li span{grid-column:1/-1}.hcol li span em{display:inline;margin-right:8px}}
 </style>
 <section class="hcol" id="column" aria-labelledby="hcolh">
   <div class="head"><div><p class="kicker">Insights</p><h2 id="hcolh">Influencer marketing<br>in Korea, explained</h2></div><a class="all" href="column/">See all insights →</a></div>

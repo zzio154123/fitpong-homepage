@@ -248,6 +248,25 @@ nav .lang .ddm a b{font-size:12.5px;min-width:30px}
 footer .flang{margin:6px 0 0;font-size:11.5px;color:rgba(0,0,0,.45)}
 footer .flang a{color:inherit;margin:0 3px}
 footer .flang a:hover{color:#006bb1}
+/* spacing:start */
+:root{--sec:clamp(52px,6.4vw,96px)}
+.band{padding-block:var(--sec)}
+footer.band{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
+/* wider than the screen and only drifting sideways, so its edge never shows */
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+.endwrap::before{inset:0 -18%!important;animation:drift 18s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.endwrap::before{animation:none}}
+.cta .txt{padding-block:clamp(56px,7vw,104px)}.cta .big{margin-bottom:26px}.cta h2{margin-bottom:32px}
+@media(max-width:600px){.steps{row-gap:16px}.step+.step::before{margin:0 0 12px}footer.band{padding-block:18px calc(16px + env(safe-area-inset-bottom,0px))}}
+.hero.band{padding-top:clamp(112px,11vw,150px);padding-bottom:clamp(44px,5.4vw,80px)}
+.hero h1 .ko{margin-bottom:clamp(22px,2.6vw,38px)}
+.svc{margin-top:clamp(40px,4.6vw,68px)}.svc .row{padding-block:clamp(26px,3vw,42px)}
+.strong.band{padding-bottom:clamp(28px,3.4vw,52px)}
+.cards{margin-top:clamp(32px,3.8vw,56px)}
+.flow h2{margin-bottom:clamp(40px,4.6vw,68px)}
+section.more.band{padding-bottom:clamp(16px,2.4vw,40px)}
+.xb.band{padding-block:clamp(44px,5vw,76px)}.xb ul{margin-top:28px}
+/* spacing:end */
 </style>
 </head>
 <body>

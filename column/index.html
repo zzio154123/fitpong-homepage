@@ -248,6 +248,25 @@ nav .lang .ddm a b{font-size:12.5px;min-width:30px}
 footer .flang{margin:6px 0 0;font-size:11.5px;color:rgba(0,0,0,.45)}
 footer .flang a{color:inherit;margin:0 3px}
 footer .flang a:hover{color:#006bb1}
+/* spacing:start */
+:root{--sec:clamp(52px,6.4vw,96px)}
+.band{padding-block:var(--sec)}
+footer.band{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
+/* wider than the screen and only drifting sideways, so its edge never shows */
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+.endwrap::before{inset:0 -18%!important;animation:drift 18s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.endwrap::before{animation:none}}
+.cta .txt{padding-block:clamp(56px,7vw,104px)}.cta .big{margin-bottom:26px}.cta h2{margin-bottom:32px}
+@media(max-width:600px){.steps{row-gap:16px}.step+.step::before{margin:0 0 12px}footer.band{padding-block:18px calc(16px + env(safe-area-inset-bottom,0px))}}
+.hero.band{padding-top:clamp(112px,11vw,150px);padding-bottom:clamp(44px,5.4vw,80px)}
+.hero h1 .ko{margin-bottom:clamp(22px,2.6vw,38px)}
+.svc{margin-top:clamp(40px,4.6vw,68px)}.svc .row{padding-block:clamp(26px,3vw,42px)}
+.strong.band{padding-bottom:clamp(28px,3.4vw,52px)}
+.cards{margin-top:clamp(32px,3.8vw,56px)}
+.flow h2{margin-bottom:clamp(40px,4.6vw,68px)}
+section.more.band{padding-bottom:clamp(16px,2.4vw,40px)}
+.xb.band{padding-block:clamp(44px,5vw,76px)}.xb ul{margin-top:28px}
+/* spacing:end */
 
 /* column */
 .chero{padding-bottom:clamp(48px,6vw,80px)}
@@ -257,12 +276,12 @@ footer .flang a:hover{color:#006bb1}
 .chero .meta{font:500 13px/1 Poppins,"Noto Sans KR",sans-serif;color:var(--grey);margin:0}
 .post{background:var(--paper);padding-top:0}
 .art{max-width:780px;margin:0 auto}
-.sum{background:rgba(96,108,128,.045);border:1px solid rgba(14,14,16,.1);border-radius:22px;padding:clamp(22px,3vw,32px) clamp(22px,3vw,36px);margin:0 0 clamp(48px,6vw,72px)}
+.sum{background:rgba(96,108,128,.045);border:1px solid rgba(14,14,16,.1);border-radius:22px;padding:clamp(22px,3vw,32px) clamp(22px,3vw,36px);margin:0 0 clamp(36px,4vw,52px)}
 .sum p.kicker{margin-bottom:14px}
 .art .sum ul{list-style:none;margin:0;padding:0}
 .sum li{display:flex;gap:12px;align-items:baseline;padding:6px 0;font-size:15.5px;line-height:1.75;color:#24262b}
 .sum li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);flex:none;transform:translateY(-3px)}
-.art h2{font-size:clamp(21px,2.2vw,27px);line-height:1.4;letter-spacing:-.035em;margin:clamp(48px,6vw,68px) 0 18px}
+.art h2{font-size:clamp(21px,2.2vw,27px);line-height:1.4;letter-spacing:-.035em;margin:clamp(40px,4vw,54px) 0 16px}
 .art h2:first-of-type{margin-top:0}
 .art h3{font-size:18px;letter-spacing:-.025em;margin:32px 0 10px}
 .art p{margin:0 0 18px;font-size:16px;line-height:1.95;color:#2b2d32}
@@ -280,13 +299,15 @@ footer .flang a:hover{color:#006bb1}
 /* column list */
 /* one glow stays on screen behind the whole page; rows are tinted glass running edge to edge */
 .cwrap{position:relative;isolation:isolate;background:var(--paper)}
-.cwrap .hero{background:none;overflow:visible;isolation:auto;padding-bottom:clamp(40px,5vw,64px)}
+.cwrap .hero{background:none;overflow:visible;isolation:auto}
+.cwrap .hero.band{padding-bottom:clamp(32px,3.6vw,52px)}
 .cglow{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .cglow .glow{position:sticky;inset:auto;top:0;height:100vh;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-.pwrap .post{background:none}
+.pwrap .post.band{background:none;padding-block:0 clamp(12px,1.6vw,24px)}
 .pwrap .glow{position:absolute;inset:0 0 auto;height:min(100%,1250px);-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
+.lsec{padding-bottom:clamp(12px,2vw,32px)}
 .clist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(14,14,16,.13);background:rgba(96,108,128,.045)}
-.clist a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(28px,3.2vw,44px) max(5vw,16px,calc((100% - 1440px)/2));border-bottom:1px solid rgba(14,14,16,.13);transition:background .3s}
+.clist a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(24px,2.5vw,36px) max(5vw,16px,calc((100% - 1440px)/2));border-bottom:1px solid rgba(14,14,16,.13);transition:background .3s}
 .clist .d{font:500 13px/1.9 Poppins,sans-serif;color:var(--grey)}
 .clist .d em{display:block;font-style:normal;color:var(--blue);font-weight:600}
 .clist h2{font-size:clamp(19px,1.9vw,24px);line-height:1.4;letter-spacing:-.035em;margin:0 0 10px}
@@ -321,7 +342,7 @@ footer .flang a:hover{color:#006bb1}
   </div>
 </section>
 
-<section style="padding-bottom:clamp(72px,9vw,128px)">
+<section class="lsec">
   <ul class="clist"><li><a href="travel-influencer-marketing/"><span class="d"><em>여행 인플루언서</em>2026.12.22</span><div><h2>여행 인플루언서 섭외, 어떤 기준으로 골라야 할까요?</h2><p>여행 인플루언서를 섭외할 때 팔로워 수보다 먼저 볼 기준을 정리했습니다. 여행 스타일별 매칭, 채널 선택, 비용이 달라지는 이유, 방문 전 준비와 광고 표기까지 담았습니다.</p></div><i aria-hidden="true">→</i></a></li><li><a href="public-sector-influencer-campaign/"><span class="d"><em>지자체 · 공공기관</em>2026.12.22</span><div><h2>지자체·공공기관 행사 홍보, 인플루언서와 함께할 때 무엇을 챙겨야 할까요?</h2><p>지자체와 공공기관이 행사나 관광 홍보에 인플루언서를 활용할 때 챙길 점을 정리했습니다. 과업 범위 정하기, 정부광고 절차 확인, 광고 표기, 견적 비교, 결과 보고까지 순서대로 담았습니다.</p></div><i aria-hidden="true">→</i></a></li><li><a href="naver-keyword-challenge/"><span class="d"><em>네이버 인플루언서</em>2026.12.22</span><div><h2>네이버 키워드 챌린지, 브랜드는 어떻게 활용하나요?</h2><p>네이버 키워드 챌린지가 무엇인지, 브랜드 캠페인에서 어떤 순서로 진행하는지 정리했습니다. 키워드 고르는 법, 인플루언서 확인 사항, 결과를 볼 때 주의할 점까지 담았습니다.</p></div><i aria-hidden="true">→</i></a></li><li><a href="popup-store-promotion/"><span class="d"><em>팝업스토어</em>2026.12.21</span><div><h2>팝업스토어 홍보, 오픈 전에 무엇부터 준비해야 할까요?</h2><p>팝업스토어는 운영 기간이 짧아 오픈 전 준비가 성패를 가릅니다. 사전 정보 정리, 검색 키워드, 인플루언서 방문 일정, 오픈 후 후기 관리 순서로 정리했습니다.</p></div><i aria-hidden="true">→</i></a></li><li><a href="naver-influencer-vs-blogger/"><span class="d"><em>네이버 인플루언서</em>2026.12.21</span><div><h2>네이버 인플루언서와 일반 블로거, 무엇이 다를까요?</h2><p>네이버 인플루언서와 일반 블로거의 차이를 선정 방식, 검색 노출 영역, 잘 맞는 캠페인 기준으로 정리했습니다. 섭외 전에 확인할 점도 함께 담았습니다.</p></div><i aria-hidden="true">→</i></a></li><li><a href="local-festival-influencer-marketing/"><span class="d"><em>지역 축제</em>2026.12.21</span><div><h2>지역 축제 홍보, 인플루언서는 어떻게 활용하나요?</h2><p>지역 축제는 날짜가 정해져 있어 사전 홍보, 현장 방문, 축제 후 후기의 세 단계로 나눠 준비합니다. 지자체·기관 담당자가 함께 챙기면 좋은 점도 정리했습니다.</p></div><i aria-hidden="true">→</i></a></li></ul>
 </section>
 </div>
