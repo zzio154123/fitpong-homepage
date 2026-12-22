@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#efefed;--ink:#0e0e10;--grey:#63656b;--rule:#dcdcda;--blue:#006bb1;--sky:#4aa8e8;--black:#0b0b0c}
+:root{color-scheme:light;--paper:#f9fafb;--ink:#0e0e10;--grey:#63656b;--rule:#dcdcda;--blue:#006bb1;--sky:#4aa8e8;--black:#0b0b0c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -261,6 +261,13 @@ h2,.more h2,.flow h2,.mast+h1{font-size:var(--t-title)}
 .kicker,.about .kicker,.flow .kicker,.more .kicker,.faq .kicker,.crumb,.tags li,.cat .go{font-size:var(--t-cap)}
 .step b,.card b,.row .no{font-size:var(--t-tag)}
 @media(max-width:600px){footer p,footer .fmeta{font-size:12px}footer small{font-size:10px}footer .fglobal{font-size:11px}footer .flang{font-size:11.5px}}
+/* 둘러보기 목록: 이름 옆에 자리가 있으면 한 줄, 모자라면 설명만 아래 줄로 */
+.xb li{display:grid}
+.xb a{position:relative;display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:6px 16px;padding-right:38px}
+.xb a b{flex:1 0 auto;max-width:100%}
+.xb a.kr b{flex:1 1 230px}
+.xb a span{flex:0 1 auto}
+.xb a i{position:absolute;right:4px;top:50%;line-height:1;margin-top:-.5em}
 /* type:end */
 /* spacing:start */
 :root{--sec:clamp(52px,6.4vw,96px)}
@@ -321,37 +328,42 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 .chero .lead{max-width:720px}
 .chero .meta{font:500 var(--t-cap)/1 Poppins,"Noto Sans SC","Noto Sans KR",sans-serif;color:var(--grey);margin:0}
 .post{background:var(--paper);padding-top:0}
-.art{max-width:740px;margin:0 auto}
-.sum{background:rgba(96,108,128,.045);border:1px solid rgba(14,14,16,.1);border-radius:22px;padding:clamp(22px,3vw,32px) clamp(22px,3vw,36px);margin:0 0 clamp(36px,4vw,52px)}
+/* 글 간격 공통 규칙: 모든 인사이트 글은 이 네 값만 쓴다 (디자인가이드.md) */
+.art{--g-sec:clamp(60px,5.6vw,80px);--g-head:20px;--g-para:26px;--g-item:12px;max-width:740px;margin:0 auto}
+.sum{background:rgba(96,108,128,.045);border:1px solid rgba(14,14,16,.1);border-radius:22px;padding:clamp(22px,3vw,32px) clamp(22px,3vw,36px);margin:0 0 var(--g-sec)}
 .art .sum p.kicker{margin-bottom:14px;font-size:var(--t-cap);line-height:1}
 .art .sum ul{list-style:none;margin:0;padding:0}
-.sum li{display:flex;gap:12px;align-items:baseline;padding:5px 0;font-size:var(--t-body);line-height:1.75;color:#24262b}
+.sum li{display:flex;gap:12px;align-items:baseline;padding:7px 0;font-size:var(--t-body);line-height:1.75;color:#24262b}
 .sum li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);flex:none;transform:translateY(-3px)}
-.art h2{font-size:var(--t-item);line-height:1.4;letter-spacing:-.035em;margin:clamp(36px,3.6vw,48px) 0 12px}
+.art h2{font-size:var(--t-item);line-height:1.4;letter-spacing:-.035em;margin:var(--g-sec) 0 var(--g-head)}
 .art h2:first-of-type{margin-top:0}
-.art h3{font-size:var(--t-sub);letter-spacing:-.025em;margin:32px 0 10px}
-.art p{margin:0 0 16px;font-size:var(--t-body);line-height:1.9;color:#2b2d32}
+.art h3{font-size:var(--t-sub);letter-spacing:-.025em;margin:calc(var(--g-para)*1.6) 0 var(--g-item)}
+.art p{margin:0 0 var(--g-para);font-size:var(--t-body);line-height:1.9;color:#2b2d32}
 .art a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .art strong{font-weight:700;color:var(--ink)}
-.art ul,.art ol{margin:0 0 22px;padding-left:1.25em;font-size:var(--t-body);line-height:1.85;color:#2b2d32}
-.art li{margin:4px 0}
+.art ul,.art ol{margin:0 0 calc(var(--g-para)*1.25);padding-left:1.25em;font-size:var(--t-body);line-height:1.85;color:#2b2d32}
+.art li{margin:0 0 var(--g-item)}
+.art .sum li{margin:0}
+.art li:last-child{margin-bottom:0}
 .art li::marker{color:var(--blue)}
-.art .note{border-left:3px solid var(--blue);background:rgba(0,107,177,.06);padding:16px 20px;border-radius:0 14px 14px 0;margin:24px 0;font-size:var(--t-small);line-height:1.8;color:#2b2d32}
-.tw{overflow-x:auto;margin:8px 0 26px;-webkit-overflow-scrolling:touch}
+.art .note{border-left:3px solid var(--blue);background:rgba(0,107,177,.06);padding:16px 20px;border-radius:0 14px 14px 0;margin:calc(var(--g-para)*1.25) 0;font-size:var(--t-small);line-height:1.8;color:#2b2d32}
+.tw{overflow-x:auto;margin:0 0 calc(var(--g-para)*1.35);-webkit-overflow-scrolling:touch}
 .art table{width:100%;min-width:560px;border-collapse:collapse;font-size:var(--t-small);line-height:1.7}
 .art th,.art td{border-bottom:1px solid var(--rule);padding:14px 12px;text-align:left;vertical-align:top}
 .art thead th{font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink)}
 .art tbody th{font-weight:600;color:var(--grey);white-space:nowrap}
 .xb a.kr b{font:700 var(--t-q)/1.45 "Noto Sans SC","Noto Sans KR",sans-serif;letter-spacing:-.03em;text-transform:none}
 /* column list */
-/* one glow stays on screen behind the whole page; rows are tinted glass running edge to edge */
+/* the glow belongs to the page and scrolls away with it: moving blobs on the first screen, then still ones repeating down the page. rows are tinted glass running edge to edge */
 .cwrap{position:relative;isolation:isolate;background:var(--paper)}
 .cwrap .hero{background:none;overflow:visible;isolation:auto}
 .cwrap .hero.band{padding-bottom:clamp(32px,3.6vw,52px)}
 .cglow{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.cglow .glow{position:sticky;inset:auto;top:0;height:100vh;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.cglow{overflow:hidden}
+.cglow::after{content:"";position:absolute;inset:760px 0 0;background:radial-gradient(ellipse max(36vw,250px) 400px at 90% 430px,rgba(0,107,177,.26),rgba(0,107,177,.1) 50%,transparent),radial-gradient(ellipse max(34vw,240px) 390px at 6% 1050px,rgba(74,168,232,.25),rgba(74,168,232,.095) 50%,transparent),radial-gradient(ellipse max(24vw,190px) 300px at 58% 1130px,rgba(120,200,235,.2),rgba(120,200,235,.075) 50%,transparent);background-size:100% 1450px;-webkit-mask-image:linear-gradient(#000 calc(100% - 360px),transparent);mask-image:linear-gradient(#000 calc(100% - 360px),transparent)}
+.cglow .glow{position:absolute;inset:0 0 auto;height:900px;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
 .pwrap .post.band{background:none;padding-block:0 clamp(12px,1.6vw,24px)}
-/* 게시글: 바탕은 메인과 같은 색, 그라데이션은 글 끝까지 화면을 따라온다 */
+/* 게시글: 바탕은 메인과 같은 색, 그라데이션은 글 끝까지 이어지되 화면을 따라오지 않는다 */
 .pwrap .glow{opacity:1}
 .lsec{padding-bottom:clamp(12px,2vw,32px)}
 .clist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(14,14,16,.13);background:rgba(96,108,128,.045)}
@@ -476,7 +488,7 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 <section class="xb band" aria-labelledby="relh">
   <div class="in">
     <div class="xh"><p class="kicker">Related</p><h2 id="relh">相关服务</h2><p class="xs">与本文相关的FITPONG服务页面。</p></div>
-    <ul><li><a href="../../channel/naver-influencer/"><b>Naver Influencer</b><span>NAVER 官方认证达人</span><i aria-hidden="true">→</i></a></li><li><a href="../../channel/naver-viral/"><b>Naver Viral</b><span>博客 · 社区 · Clip</span><i aria-hidden="true">→</i></a></li><li><a href="../../category/travel/"><b>Travel</b><span>旅游 · 观光</span><i aria-hidden="true">→</i></a></li><li><a href="../../category/beauty/"><b>KO</b><span>한국어</span><i aria-hidden="true">→</i></a></li></ul>
+    <ul><li><a href="../../channel/naver-influencer/"><b>Naver Influencer</b><span>NAVER 官方认证达人</span><i aria-hidden="true">→</i></a></li><li><a href="../../channel/naver-viral/"><b>Naver Viral</b><span>博客 · 社区 · Clip</span><i aria-hidden="true">→</i></a></li><li><a href="../../category/travel/"><b>Travel</b><span>旅游 · 观光</span><i aria-hidden="true">→</i></a></li><li><a href="../../category/beauty/"><b>Beauty</b><span>美妆</span><i aria-hidden="true">→</i></a></li></ul>
   </div>
 </section>
 <section class="xb band" aria-labelledby="moreh">

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#efefed;--ink:#0e0e10;--grey:#63656b;--rule:#dcdcda;--blue:#006bb1;--sky:#4aa8e8;--black:#0b0b0c}
+:root{color-scheme:light;--paper:#f9fafb;--ink:#0e0e10;--grey:#63656b;--rule:#dcdcda;--blue:#006bb1;--sky:#4aa8e8;--black:#0b0b0c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -261,6 +261,13 @@ h2,.more h2,.flow h2,.mast+h1{font-size:var(--t-title)}
 .kicker,.about .kicker,.flow .kicker,.more .kicker,.faq .kicker,.crumb,.tags li,.cat .go{font-size:var(--t-cap)}
 .step b,.card b,.row .no{font-size:var(--t-tag)}
 @media(max-width:600px){footer p,footer .fmeta{font-size:12px}footer small{font-size:10px}footer .fglobal{font-size:11px}footer .flang{font-size:11.5px}}
+/* 둘러보기 목록: 이름 옆에 자리가 있으면 한 줄, 모자라면 설명만 아래 줄로 */
+.xb li{display:grid}
+.xb a{position:relative;display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:6px 16px;padding-right:38px}
+.xb a b{flex:1 0 auto;max-width:100%}
+.xb a.kr b{flex:1 1 230px}
+.xb a span{flex:0 1 auto}
+.xb a i{position:absolute;right:4px;top:50%;line-height:1;margin-top:-.5em}
 /* type:end */
 /* spacing:start */
 :root{--sec:clamp(52px,6.4vw,96px)}
