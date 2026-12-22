@@ -388,8 +388,8 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 .clist .d em{width:fit-content;font-size:var(--t-tag);line-height:1;border:1px solid rgba(0,107,177,.35);border-radius:999px;padding:6px 10px;margin:0 0 8px}}
 @media(max-width:600px){.clist a{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:26px}.clist .d{display:flex;align-items:center;justify-content:space-between;line-height:1}.clist .d em{margin:0}.clist h2{font-weight:700;margin:0 0 6px}.clist p{line-height:1.7;color:var(--grey);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.clist i{font-size:var(--t-cap);font-weight:600;line-height:1.4}.clist i b{display:inline;font-weight:600;margin-right:5px}}
 
-/* 폰에서 표: 좁은 표는 화면에 꼭 맞게, 넓은 표(4칸 이상)는 첫 칸 고정 + 오른쪽 흐림 + 밀어서 보기 안내 */
-@media(max-width:600px){.art table{min-width:0;table-layout:fixed;font-size:var(--t-cap);line-height:1.6}.art th,.art td{padding:11px 7px;word-break:keep-all;overflow-wrap:anywhere}.art tbody th{white-space:normal;width:26%}.art table:has(thead th:nth-child(4)){min-width:540px}.art table:has(thead th:nth-child(4)) tbody th,.art table:has(thead th:nth-child(4)) thead th:first-child{position:sticky;left:0;z-index:1;width:92px;background:var(--paper,#f7f9fc);box-shadow:1px 0 0 var(--rule)}.tw.wide{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.tw.wide.end{-webkit-mask-image:none;mask-image:none}.tw-hint{display:none;margin:0 0 8px;font-size:var(--t-tag);color:var(--grey);text-align:right}.tw-hint.on{display:block}}
+/* 폰에서 표: 원래 글씨 그대로 옆으로 밀어 보기, 첫 칸은 고정(같은 색), 더 있으면 오른쪽 끝 흐림 */
+@media(max-width:600px){.art .tw th,.art .tw td{background:var(--paper)}.art .tw tbody th,.art .tw thead th:first-child{position:sticky;left:0;z-index:1}.tw.wide{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.tw.wide.end{-webkit-mask-image:none;mask-image:none}}
 </style>
 </head>
 <body>
@@ -537,6 +537,6 @@ document.addEventListener('click',e=>{if(!u.contains(e.target)&&!b.contains(e.ta
 addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mopen')){set(false);b.focus()}});
 addEventListener('scroll',()=>{if(n.classList.contains('mopen')&&Math.abs(scrollY-y0)>120)set(false)},{passive:true});
 q.addEventListener('change',()=>set(false))})();/* menu:end */</script>
-<script>/* table-fit */(()=>{const t={ko:"← 옆으로 밀어서 보기",en:"← Swipe to see more",ja:"← 横にスワイプして見る","zh-Hans":"← 左右滑动查看"}[document.documentElement.lang]||"←";const ws=[...document.querySelectorAll(".art .tw")];ws.forEach(w=>{const h=document.createElement("p");h.className="tw-hint";h.textContent=t;w.before(h);w._h=h;w.addEventListener("scroll",f,{passive:true})});function f(){ws.forEach(w=>{const o=w.scrollWidth>w.clientWidth+2;w.classList.toggle("wide",o);w._h.classList.toggle("on",o);w.classList.toggle("end",w.scrollLeft+w.clientWidth>=w.scrollWidth-2)})}addEventListener("resize",f);f()})();</script>
+<script>/* table-fit */(()=>{const ws=[...document.querySelectorAll(".art .tw")];function f(){ws.forEach(w=>{w.classList.toggle("wide",w.scrollWidth>w.clientWidth+2);w.classList.toggle("end",w.scrollLeft+w.clientWidth>=w.scrollWidth-2)})}ws.forEach(w=>w.addEventListener("scroll",f,{passive:true}));addEventListener("resize",f);f()})();</script>
 </body>
 </html>
