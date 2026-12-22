@@ -280,14 +280,19 @@ body{word-break:normal}
 .art tbody th{font-weight:600;color:var(--grey);white-space:nowrap}
 .xb a.kr b{font:700 clamp(15px,1.4vw,18px)/1.45 "Noto Sans KR",sans-serif;letter-spacing:-.03em;text-transform:none}
 /* column list */
-.clist{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.clist a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(26px,3vw,38px) 4px;border-bottom:1px solid var(--rule);transition:padding .3s}
+/* one glow stays on screen behind the whole page; the boxes are tinted glass over it */
+.cwrap{position:relative;isolation:isolate;background:var(--paper)}
+.cwrap .hero{background:none;overflow:visible;isolation:auto;padding-bottom:clamp(40px,5vw,64px)}
+.cglow{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cglow .glow{position:sticky;inset:auto;top:0;height:100vh;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.clist a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(24px,2.8vw,36px) clamp(20px,2.8vw,36px);border-radius:22px;background:rgba(96,108,128,.13);border:1px solid rgba(255,255,255,.6);transition:background .3s,transform .3s}
 .clist .d{font:500 13px/1.9 Poppins,sans-serif;color:var(--grey)}
 .clist .d em{display:block;font-style:normal;color:var(--blue);font-weight:600}
 .clist h2{font-size:clamp(19px,1.9vw,24px);line-height:1.4;letter-spacing:-.035em;margin:0 0 10px}
 .clist p{margin:0;color:#4a4c52;font-size:15px;line-height:1.8;max-width:720px}
 .clist i{font-style:normal;color:var(--blue);font-size:20px;transition:transform .3s}
-.clist a:hover{padding-left:12px}
+.clist a:hover{background:rgba(96,108,128,.2);transform:translateY(-2px)}
 .clist a:hover h2{color:var(--blue)}
 .clist a:hover i{transform:translateX(4px)}
 @media(max-width:600px){.art p,.art ul,.art ol{font-size:15px}.sum li{font-size:14.5px}.clist a{grid-template-columns:minmax(0,1fr);gap:8px}.clist i{display:none}.clist p{font-size:14px}}
@@ -305,8 +310,9 @@ body{word-break:normal}
 </nav>
 
 <main>
+<div class="cwrap">
+<div class="cglow" aria-hidden="true"><div class="glow"><i></i><i></i><i></i></div></div>
 <section class="hero band">
-  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="in">
     <p class="crumb"><a href="../">FITPONG</a><span aria-hidden="true">/</span><b>Insights</b></p>
     <p class="mast" aria-hidden="true">Insights</p>
@@ -320,6 +326,7 @@ body{word-break:normal}
     <ul class="clist"><li><a href="travel-influencer-marketing/"><span class="d"><em>Travel Influencer</em>Dec 22, 2026</span><div><h2>How to Choose the Right Travel Influencers in Korea</h2><p>What to check before follower counts when booking Korean travel influencers: travel style, channel choice, why costs differ, what to prepare before the visit, and ad disclosure rules in Korea.</p></div><i aria-hidden="true">→</i></a></li><li><a href="public-sector-influencer-campaign/"><span class="d"><em>Public Sector</em>Dec 22, 2026</span><div><h2>Influencer Campaigns for Korean Local Governments and Public Organizations: A Checklist</h2><p>What public organizations in Korea should settle before promoting events or tourism with influencers: scope, government advertising procedures, ad disclosure, comparing quotes and reporting.</p></div><i aria-hidden="true">→</i></a></li><li><a href="naver-keyword-challenge/"><span class="d"><em>Naver Influencer</em>Dec 22, 2026</span><div><h2>What Is Naver's Keyword Challenge, and How Can Brands Use It in Korea?</h2><p>A plain guide to Naver's Keyword Challenge for brands entering Korea: how it works, the campaign steps, choosing Korean keywords, what to check with influencers and how to read results.</p></div><i aria-hidden="true">→</i></a></li><li><a href="popup-store-promotion/"><span class="d"><em>Pop-up Store</em>Dec 21, 2026</span><div><h2>Promoting a Pop-up Store in Korea: What to Prepare Before Opening Day</h2><p>Pop-up stores in Korea run for a short time, so preparation decides the result. A practical order of work: key facts, Korean search keywords, influencer visits and reviews after opening.</p></div><i aria-hidden="true">→</i></a></li><li><a href="naver-influencer-vs-blogger/"><span class="d"><em>Naver Influencer</em>Dec 21, 2026</span><div><h2>Naver Influencers vs. Korean Bloggers: What's the Difference?</h2><p>How official Naver Influencers differ from everyday Korean bloggers: how they are selected, where they appear in Naver search, and which campaigns in Korea suit each one.</p></div><i aria-hidden="true">→</i></a></li><li><a href="local-festival-influencer-marketing/"><span class="d"><em>Local Festival</em>Dec 21, 2026</span><div><h2>How to Promote a Local Festival in Korea with Influencers</h2><p>Local festivals in Korea run on fixed dates, so promotion works best in three stages: before, during and after. Includes tips for local governments and public organizations.</p></div><i aria-hidden="true">→</i></a></li></ul>
   </div>
 </section>
+</div>
 </main>
 
 <div class="endwrap">
