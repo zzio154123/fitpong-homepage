@@ -269,6 +269,18 @@ footer.band{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 section.more.band{padding-bottom:clamp(16px,2.4vw,40px)}
 .xb.band{padding-block:clamp(44px,5vw,76px)}.xb ul{margin-top:28px}
 /* spacing:end */
+/* type:start */
+:root{--t-title:clamp(24px,2.6vw,34px);--t-item:clamp(18px,1.5vw,20px);--t-sub:17px;--t-q:16px;--t-body:14.5px;--t-small:14px;--t-cap:13px;--t-tag:12.5px}
+@media(max-width:600px){:root{--t-title:clamp(20px,5.8vw,25px);--t-item:17px;--t-sub:16px;--t-q:15px;--t-body:14px;--t-small:14px;--t-cap:12.5px;--t-tag:12px}}
+h2,.more h2,.flow h2,.mast+h1{font-size:var(--t-title)}
+.val h3,.row h4,.svc .row h3,.card h3,.step h3{font-size:var(--t-sub)}
+.faq summary{font-size:var(--t-q)}
+.about p,.head p:not(.kicker),.strong .head p:not(.kicker),.chan .head p,.hero .lead,.xb .xs{font-size:var(--t-body)}
+.val p,.row p,.svc .row p,.row li,.svc ul,.card p,.step p,.faq p:not(.kicker){font-size:var(--t-small)}
+.kicker,.about .kicker,.flow .kicker,.more .kicker,.faq .kicker,.crumb,.tags li,.cat .go{font-size:var(--t-cap)}
+.step b,.card b,.row .no{font-size:var(--t-tag)}
+@media(max-width:600px){footer p,footer .fmeta{font-size:12px}footer small{font-size:10px}footer .fglobal{font-size:11px}footer .flang{font-size:11.5px}}
+/* type:end */
 /* menu:start */
 nav .mbtn,nav .mcta{display:none}
 @media(max-width:780px){
@@ -304,33 +316,33 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 
 /* column */
 .chero{padding-bottom:clamp(48px,6vw,80px)}
-.chero .ctag{display:inline-block;font:600 12.5px/1 Poppins,"Noto Sans KR",sans-serif;color:var(--blue);border:1px solid rgba(0,107,177,.35);border-radius:999px;padding:7px 12px;margin:0 0 22px}
-.chero h1{font-size:clamp(28px,3.6vw,48px);line-height:1.28;letter-spacing:-.045em;font-weight:800;margin:0 0 22px;max-width:920px}
+.chero .ctag{display:inline-block;font:600 var(--t-tag)/1 Poppins,"Noto Sans KR",sans-serif;color:var(--blue);border:1px solid rgba(0,107,177,.35);border-radius:999px;padding:7px 12px;margin:0 0 22px}
+.chero h1{font-size:var(--t-title);line-height:1.35;letter-spacing:-.045em;font-weight:800;margin:0 0 18px;max-width:780px}
 .chero .lead{max-width:720px}
-.chero .meta{font:500 13px/1 Poppins,"Noto Sans KR",sans-serif;color:var(--grey);margin:0}
+.chero .meta{font:500 var(--t-cap)/1 Poppins,"Noto Sans KR",sans-serif;color:var(--grey);margin:0}
 .post{background:var(--paper);padding-top:0}
-.art{max-width:780px;margin:0 auto}
+.art{max-width:740px;margin:0 auto}
 .sum{background:rgba(96,108,128,.045);border:1px solid rgba(14,14,16,.1);border-radius:22px;padding:clamp(22px,3vw,32px) clamp(22px,3vw,36px);margin:0 0 clamp(36px,4vw,52px)}
-.sum p.kicker{margin-bottom:14px}
+.art .sum p.kicker{margin-bottom:14px;font-size:var(--t-cap);line-height:1}
 .art .sum ul{list-style:none;margin:0;padding:0}
-.sum li{display:flex;gap:12px;align-items:baseline;padding:6px 0;font-size:15.5px;line-height:1.75;color:#24262b}
+.sum li{display:flex;gap:12px;align-items:baseline;padding:5px 0;font-size:var(--t-body);line-height:1.75;color:#24262b}
 .sum li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);flex:none;transform:translateY(-3px)}
-.art h2{font-size:clamp(21px,2.2vw,27px);line-height:1.4;letter-spacing:-.035em;margin:clamp(40px,4vw,54px) 0 16px}
+.art h2{font-size:var(--t-item);line-height:1.4;letter-spacing:-.035em;margin:clamp(36px,3.6vw,48px) 0 12px}
 .art h2:first-of-type{margin-top:0}
-.art h3{font-size:18px;letter-spacing:-.025em;margin:32px 0 10px}
-.art p{margin:0 0 18px;font-size:16px;line-height:1.95;color:#2b2d32}
+.art h3{font-size:var(--t-sub);letter-spacing:-.025em;margin:32px 0 10px}
+.art p{margin:0 0 16px;font-size:var(--t-body);line-height:1.9;color:#2b2d32}
 .art a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .art strong{font-weight:700;color:var(--ink)}
-.art ul,.art ol{margin:0 0 22px;padding-left:1.25em;font-size:16px;line-height:1.9;color:#2b2d32}
+.art ul,.art ol{margin:0 0 22px;padding-left:1.25em;font-size:var(--t-body);line-height:1.85;color:#2b2d32}
 .art li{margin:4px 0}
 .art li::marker{color:var(--blue)}
-.art .note{border-left:3px solid var(--blue);background:rgba(0,107,177,.06);padding:16px 20px;border-radius:0 14px 14px 0;margin:26px 0;font-size:15px;line-height:1.85;color:#2b2d32}
+.art .note{border-left:3px solid var(--blue);background:rgba(0,107,177,.06);padding:16px 20px;border-radius:0 14px 14px 0;margin:24px 0;font-size:var(--t-small);line-height:1.8;color:#2b2d32}
 .tw{overflow-x:auto;margin:8px 0 26px;-webkit-overflow-scrolling:touch}
-.art table{width:100%;min-width:560px;border-collapse:collapse;font-size:14.5px;line-height:1.7}
+.art table{width:100%;min-width:560px;border-collapse:collapse;font-size:var(--t-small);line-height:1.7}
 .art th,.art td{border-bottom:1px solid var(--rule);padding:14px 12px;text-align:left;vertical-align:top}
 .art thead th{font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink)}
 .art tbody th{font-weight:600;color:var(--grey);white-space:nowrap}
-.xb a.kr b{font:700 clamp(15px,1.4vw,18px)/1.45 "Noto Sans KR",sans-serif;letter-spacing:-.03em;text-transform:none}
+.xb a.kr b{font:700 var(--t-q)/1.45 "Noto Sans KR",sans-serif;letter-spacing:-.03em;text-transform:none}
 /* column list */
 /* one glow stays on screen behind the whole page; rows are tinted glass running edge to edge */
 .cwrap{position:relative;isolation:isolate;background:var(--paper)}
@@ -339,14 +351,15 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 .cglow{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .cglow .glow{position:sticky;inset:auto;top:0;height:100vh;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
 .pwrap .post.band{background:none;padding-block:0 clamp(12px,1.6vw,24px)}
-.pwrap .glow{position:absolute;inset:0 0 auto;height:min(100%,1250px);-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
+/* 게시글: 바탕은 메인과 같은 색, 그라데이션은 글 끝까지 화면을 따라온다 */
+.pwrap .glow{opacity:1}
 .lsec{padding-bottom:clamp(12px,2vw,32px)}
 .clist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(14,14,16,.13);background:rgba(96,108,128,.045)}
 .clist a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(24px,2.5vw,36px) max(5vw,16px,calc((100% - 1440px)/2));border-bottom:1px solid rgba(14,14,16,.13);transition:background .3s}
-.clist .d{font:500 13px/1.9 Poppins,sans-serif;color:var(--grey)}
+.clist .d{font:500 var(--t-cap)/1.9 Poppins,sans-serif;color:var(--grey)}
 .clist .d em{display:block;font-style:normal;color:var(--blue);font-weight:600}
-.clist h2{font-size:clamp(19px,1.9vw,24px);line-height:1.4;letter-spacing:-.035em;margin:0 0 10px}
-.clist p{margin:0;color:#4a4c52;font-size:15px;line-height:1.8;max-width:720px}
+.clist h2{font-size:var(--t-item);line-height:1.45;letter-spacing:-.035em;margin:0 0 8px}
+.clist p{margin:0;color:#4a4c52;font-size:var(--t-small);line-height:1.75;max-width:720px}
 .clist i{font-style:normal;color:var(--blue);font-size:20px;transition:transform .3s}
 .clist a:hover{background:rgba(96,108,128,.07)}
 .clist a:hover h2{color:var(--blue)}
@@ -355,13 +368,13 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 .cfil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 4px;border-bottom:1px solid rgba(14,14,16,.2);padding:2px max(5vw,16px,calc((100% - 1440px)/2)) 16px}
 .cfil[hidden],.clist li[hidden]{display:none}
 .cfil::-webkit-scrollbar{display:none}
-.cfil button{appearance:none;-webkit-appearance:none;flex:none;min-height:38px;padding:0 16px;border:1px solid rgba(14,14,16,.2);border-radius:999px;background:none;color:#4a4c52;font:500 14px/1 "Noto Sans KR",sans-serif;letter-spacing:-.02em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cfil button{appearance:none;-webkit-appearance:none;flex:none;min-height:38px;padding:0 16px;border:1px solid rgba(14,14,16,.2);border-radius:999px;background:none;color:#4a4c52;font:500 var(--t-cap)/1 "Noto Sans KR",sans-serif;letter-spacing:-.02em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .cfil button:hover{border-color:var(--ink);color:var(--ink)}
 .cfil button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
 /* 태블릿 · 모바일: 소개와 글 목록을 확실히 구분 */
-@media(max-width:900px){.cwrap:not(.pwrap) .hero.band{padding-bottom:clamp(64px,15vw,88px)}.cwrap:not(.pwrap) .hero h1{font-size:clamp(23px,7.2vw,32px)}:lang(en) .cwrap:not(.pwrap) .hero h1{font-size:clamp(19px,6.1vw,32px)}
-.clist .d em{width:fit-content;font-size:12px;line-height:1;border:1px solid rgba(0,107,177,.35);border-radius:999px;padding:6px 10px;margin:0 0 8px}}
-@media(max-width:600px){.art p,.art ul,.art ol{font-size:15px}.sum li{font-size:14.5px}.clist a{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:26px}.clist .d{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;line-height:1}.clist .d em{margin:0}.clist h2{font-size:18px;line-height:1.45;font-weight:700;margin:0 0 6px}.clist p{font-size:13.5px;line-height:1.7;color:var(--grey);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.clist i{font-size:13px;font-weight:600;line-height:1.4}.clist i b{display:inline;font-weight:600;margin-right:5px}}
+@media(max-width:900px){.cwrap:not(.pwrap) .hero.band{padding-bottom:clamp(64px,15vw,88px)}
+.clist .d em{width:fit-content;font-size:var(--t-tag);line-height:1;border:1px solid rgba(0,107,177,.35);border-radius:999px;padding:6px 10px;margin:0 0 8px}}
+@media(max-width:600px){.clist a{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:26px}.clist .d{display:flex;align-items:center;justify-content:space-between;line-height:1}.clist .d em{margin:0}.clist h2{font-weight:700;margin:0 0 6px}.clist p{line-height:1.7;color:var(--grey);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.clist i{font-size:var(--t-cap);font-weight:600;line-height:1.4}.clist i b{display:inline;font-weight:600;margin-right:5px}}
 </style>
 </head>
 <body>

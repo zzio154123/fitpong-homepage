@@ -269,6 +269,18 @@ footer.band{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 section.more.band{padding-bottom:clamp(16px,2.4vw,40px)}
 .xb.band{padding-block:clamp(44px,5vw,76px)}.xb ul{margin-top:28px}
 /* spacing:end */
+/* type:start */
+:root{--t-title:clamp(24px,2.6vw,34px);--t-item:clamp(18px,1.5vw,20px);--t-sub:17px;--t-q:16px;--t-body:14.5px;--t-small:14px;--t-cap:13px;--t-tag:12.5px}
+@media(max-width:600px){:root{--t-title:clamp(20px,5.8vw,25px);--t-item:17px;--t-sub:16px;--t-q:15px;--t-body:14px;--t-small:14px;--t-cap:12.5px;--t-tag:12px}}
+h2,.more h2,.flow h2,.mast+h1{font-size:var(--t-title)}
+.val h3,.row h4,.svc .row h3,.card h3,.step h3{font-size:var(--t-sub)}
+.faq summary{font-size:var(--t-q)}
+.about p,.head p:not(.kicker),.strong .head p:not(.kicker),.chan .head p,.hero .lead,.xb .xs{font-size:var(--t-body)}
+.val p,.row p,.svc .row p,.row li,.svc ul,.card p,.step p,.faq p:not(.kicker){font-size:var(--t-small)}
+.kicker,.about .kicker,.flow .kicker,.more .kicker,.faq .kicker,.crumb,.tags li,.cat .go{font-size:var(--t-cap)}
+.step b,.card b,.row .no{font-size:var(--t-tag)}
+@media(max-width:600px){footer p,footer .fmeta{font-size:12px}footer small{font-size:10px}footer .fglobal{font-size:11px}footer .flang{font-size:11.5px}}
+/* type:end */
 /* menu:start */
 nav .mbtn,nav .mcta{display:none}
 @media(max-width:780px){
