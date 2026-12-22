@@ -280,19 +280,19 @@ body{font-family:"Noto Sans SC","Noto Sans KR",system-ui,sans-serif;word-break:n
 .art tbody th{font-weight:600;color:var(--grey);white-space:nowrap}
 .xb a.kr b{font:700 clamp(15px,1.4vw,18px)/1.45 "Noto Sans SC","Noto Sans KR",sans-serif;letter-spacing:-.03em;text-transform:none}
 /* column list */
-/* one glow stays on screen behind the whole page; the boxes are tinted glass over it */
+/* one glow stays on screen behind the whole page; rows are tinted glass running edge to edge */
 .cwrap{position:relative;isolation:isolate;background:var(--paper)}
 .cwrap .hero{background:none;overflow:visible;isolation:auto;padding-bottom:clamp(40px,5vw,64px)}
 .cglow{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .cglow .glow{position:sticky;inset:auto;top:0;height:100vh;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-.clist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.clist a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(24px,2.8vw,36px) clamp(20px,2.8vw,36px);border-radius:22px;background:rgba(96,108,128,.13);border:1px solid rgba(255,255,255,.6);transition:background .3s,transform .3s}
+.clist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(14,14,16,.13);background:rgba(96,108,128,.11)}
+.clist a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(28px,3.2vw,44px) max(5vw,16px,calc((100% - 1440px)/2));border-bottom:1px solid rgba(14,14,16,.13);transition:background .3s}
 .clist .d{font:500 13px/1.9 Poppins,sans-serif;color:var(--grey)}
 .clist .d em{display:block;font-style:normal;color:var(--blue);font-weight:600}
 .clist h2{font-size:clamp(19px,1.9vw,24px);line-height:1.4;letter-spacing:-.035em;margin:0 0 10px}
 .clist p{margin:0;color:#4a4c52;font-size:15px;line-height:1.8;max-width:720px}
 .clist i{font-style:normal;color:var(--blue);font-size:20px;transition:transform .3s}
-.clist a:hover{background:rgba(96,108,128,.2);transform:translateY(-2px)}
+.clist a:hover{background:rgba(96,108,128,.12)}
 .clist a:hover h2{color:var(--blue)}
 .clist a:hover i{transform:translateX(4px)}
 @media(max-width:600px){.art p,.art ul,.art ol{font-size:15px}.sum li{font-size:14.5px}.clist a{grid-template-columns:minmax(0,1fr);gap:8px}.clist i{display:none}.clist p{font-size:14px}}
@@ -321,10 +321,8 @@ body{font-family:"Noto Sans SC","Noto Sans KR",system-ui,sans-serif;word-break:n
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
-  <div class="in">
-    <ul class="clist"><li><a href="travel-influencer-marketing/"><span class="d"><em>旅游达人</em>2026年12月22日</span><div><h2>韩国旅游达人怎么选？先看这些标准</h2><p>邀约韩国旅游达人时，比粉丝数更该先看什么？本文整理旅行风格匹配、渠道选择、费用差异的原因、到访前的准备，以及韩国的广告标注规则。</p></div><i aria-hidden="true">→</i></a></li><li><a href="public-sector-influencer-campaign/"><span class="d"><em>地方政府与公共机构</em>2026年12月22日</span><div><h2>韩国地方政府与公共机构做活动推广，与达人合作要注意什么？</h2><p>整理韩国地方政府和公共机构在活动、旅游推广中与达人合作的要点：确定工作范围、确认政府广告程序、广告标注、比较报价和结果报告。</p></div><i aria-hidden="true">→</i></a></li><li><a href="naver-keyword-challenge/"><span class="d"><em>NAVER达人</em>2026年12月22日</span><div><h2>什么是韩国NAVER的“关键词挑战”？品牌可以怎么用？</h2><p>介绍韩国NAVER关键词挑战的机制，以及品牌推广的执行顺序。包括如何选择韩语关键词、邀约达人时要确认什么，以及查看结果时的注意事项。</p></div><i aria-hidden="true">→</i></a></li><li><a href="popup-store-promotion/"><span class="d"><em>快闪店</em>2026年12月21日</span><div><h2>在韩国开快闪店，开业前要先准备什么？</h2><p>韩国快闪店周期短，开业前的准备决定成败。本文按顺序介绍基本信息整理、韩语搜索关键词、达人到店安排和开业后的评价管理。</p></div><i aria-hidden="true">→</i></a></li><li><a href="naver-influencer-vs-blogger/"><span class="d"><em>NAVER达人</em>2026年12月21日</span><div><h2>韩国NAVER达人与普通博主，有什么区别？</h2><p>从入选方式、搜索展示位置到适合的推广类型，梳理韩国NAVER官方达人与普通博主的区别，并整理邀约前需要确认的要点。</p></div><i aria-hidden="true">→</i></a></li><li><a href="local-festival-influencer-marketing/"><span class="d"><em>地方节庆</em>2026年12月21日</span><div><h2>韩国地方节庆如何借助达人推广？</h2><p>韩国地方节庆日期固定，推广适合分为节前、节中、节后三个阶段。文中也整理了地方政府和公共机构负责人需要留意的要点。</p></div><i aria-hidden="true">→</i></a></li></ul>
-  </div>
+<section style="padding-bottom:clamp(72px,9vw,128px)">
+  <ul class="clist"><li><a href="travel-influencer-marketing/"><span class="d"><em>旅游达人</em>2026年12月22日</span><div><h2>韩国旅游达人怎么选？先看这些标准</h2><p>邀约韩国旅游达人时，比粉丝数更该先看什么？本文整理旅行风格匹配、渠道选择、费用差异的原因、到访前的准备，以及韩国的广告标注规则。</p></div><i aria-hidden="true">→</i></a></li><li><a href="public-sector-influencer-campaign/"><span class="d"><em>地方政府与公共机构</em>2026年12月22日</span><div><h2>韩国地方政府与公共机构做活动推广，与达人合作要注意什么？</h2><p>整理韩国地方政府和公共机构在活动、旅游推广中与达人合作的要点：确定工作范围、确认政府广告程序、广告标注、比较报价和结果报告。</p></div><i aria-hidden="true">→</i></a></li><li><a href="naver-keyword-challenge/"><span class="d"><em>NAVER达人</em>2026年12月22日</span><div><h2>什么是韩国NAVER的“关键词挑战”？品牌可以怎么用？</h2><p>介绍韩国NAVER关键词挑战的机制，以及品牌推广的执行顺序。包括如何选择韩语关键词、邀约达人时要确认什么，以及查看结果时的注意事项。</p></div><i aria-hidden="true">→</i></a></li><li><a href="popup-store-promotion/"><span class="d"><em>快闪店</em>2026年12月21日</span><div><h2>在韩国开快闪店，开业前要先准备什么？</h2><p>韩国快闪店周期短，开业前的准备决定成败。本文按顺序介绍基本信息整理、韩语搜索关键词、达人到店安排和开业后的评价管理。</p></div><i aria-hidden="true">→</i></a></li><li><a href="naver-influencer-vs-blogger/"><span class="d"><em>NAVER达人</em>2026年12月21日</span><div><h2>韩国NAVER达人与普通博主，有什么区别？</h2><p>从入选方式、搜索展示位置到适合的推广类型，梳理韩国NAVER官方达人与普通博主的区别，并整理邀约前需要确认的要点。</p></div><i aria-hidden="true">→</i></a></li><li><a href="local-festival-influencer-marketing/"><span class="d"><em>地方节庆</em>2026年12月21日</span><div><h2>韩国地方节庆如何借助达人推广？</h2><p>韩国地方节庆日期固定，推广适合分为节前、节中、节后三个阶段。文中也整理了地方政府和公共机构负责人需要留意的要点。</p></div><i aria-hidden="true">→</i></a></li></ul>
 </section>
 </div>
 </main>

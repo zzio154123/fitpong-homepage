@@ -443,24 +443,25 @@ footer .flang a:hover{color:#006bb1}
 </section>
 <!-- column:start -->
 <style>
-.hcol{background:var(--paper);color:var(--ink);padding-top:0}
-.hcol .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);align-items:start}
+.hcol{background:var(--black);color:#f5f5f3;position:relative;isolation:isolate;overflow:clip;padding-block:clamp(72px,9vw,128px)}
+.hcol::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 40% 58% at 84% 26%,rgba(0,107,177,.46),rgba(0,107,177,.17) 50%,transparent),radial-gradient(ellipse 34% 50% at 10% 64%,rgba(0,107,177,.36),rgba(0,107,177,.13) 50%,transparent),radial-gradient(ellipse 28% 36% at 56% 82%,rgba(74,168,232,.2),rgba(74,168,232,.07) 50%,transparent)}
+.hcol .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-inline:max(5vw,16px,calc((100% - 1240px)/2));margin-bottom:clamp(36px,4.4vw,60px)}
+.hcol .kicker{color:#4aa8e8}
 .hcol h2{margin:10px 0 0}
-.hcol .all{display:inline-block;margin-top:24px;font-weight:700;font-size:15px;color:var(--blue);border-bottom:1px solid currentColor;padding-bottom:3px}
-.hcol ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.hcol li a{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule);transition:padding .3s}
-.hcol li span{display:block;font-size:13px;line-height:1.5;color:var(--grey);margin-bottom:5px}
-.hcol li span em{font-style:normal;font-weight:600;color:var(--blue);margin-right:8px}
-.hcol li b{display:block;font-size:16px;line-height:1.55;font-weight:700;letter-spacing:-.02em}
-.hcol li i{font-style:normal;color:var(--blue);font-size:18px;flex:none;transition:transform .3s}
-.hcol li a:hover{padding-left:8px}.hcol li a:hover b{color:var(--blue)}.hcol li a:hover i{transform:translateX(4px)}
-@media(max-width:860px){.hcol .in{grid-template-columns:minmax(0,1fr)}.hcol li b{font-size:15px}}
+.hcol .all{flex:none;font-weight:700;font-size:15px;color:#fff;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px;transition:color .3s}
+.hcol .all:hover{color:#4aa8e8}
+.hcol ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
+.hcol li a{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(22px,2.4vw,32px) max(5vw,16px,calc((100% - 1240px)/2));border-bottom:1px solid rgba(255,255,255,.16);transition:background .3s}
+.hcol li span{font-size:13px;line-height:1.6;color:#a2a4aa}
+.hcol li span em{display:block;font-style:normal;font-weight:600;color:#4aa8e8}
+.hcol li b{font-size:clamp(16px,1.5vw,20px);line-height:1.5;font-weight:700;letter-spacing:-.025em}
+.hcol li i{font-style:normal;color:#4aa8e8;font-size:20px;transition:transform .3s}
+.hcol li a:hover{background:rgba(255,255,255,.06)}.hcol li a:hover i{transform:translateX(6px)}
+@media(max-width:600px){.hcol .head{flex-direction:column;align-items:flex-start}.hcol li a{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.hcol li span{grid-column:1/-1}.hcol li span em{display:inline;margin-right:8px}}
 </style>
-<section class="hcol band" id="column" aria-labelledby="hcolh">
-  <div class="in">
-    <div class="head"><p class="kicker">Insights</p><h2 id="hcolh">韓国インフルエンサー<br>マーケティングを知る</h2><a class="all" href="column/">コラム一覧を見る →</a></div>
-    <ul><li><a href="column/travel-influencer-marketing/"><div><span><em>旅行インフルエンサー</em>2026年12月22日</span><b>韓国の旅行インフルエンサー、どんな基準で選ぶ？</b></div><i aria-hidden="true">→</i></a></li><li><a href="column/public-sector-influencer-campaign/"><div><span><em>自治体・公共機関</em>2026年12月22日</span><b>韓国の自治体・公共機関のイベントPR、インフルエンサー起用で確認すべきこと</b></div><i aria-hidden="true">→</i></a></li><li><a href="column/naver-keyword-challenge/"><div><span><em>NAVERインフルエンサー</em>2026年12月22日</span><b>NAVERの「キーワードチャレンジ」とは？韓国でのブランド活用法</b></div><i aria-hidden="true">→</i></a></li><li><a href="column/popup-store-promotion/"><div><span><em>ポップアップストア</em>2026年12月21日</span><b>韓国でポップアップストアを開くなら、オープン前に何を準備する？</b></div><i aria-hidden="true">→</i></a></li></ul>
-  </div>
+<section class="hcol" id="column" aria-labelledby="hcolh">
+  <div class="head"><div><p class="kicker">Insights</p><h2 id="hcolh">韓国インフルエンサー<br>マーケティングを知る</h2></div><a class="all" href="column/">コラム一覧を見る →</a></div>
+  <ul><li><a href="column/travel-influencer-marketing/"><span><em>旅行インフルエンサー</em>2026年12月22日</span><b>韓国の旅行インフルエンサー、どんな基準で選ぶ？</b><i aria-hidden="true">→</i></a></li><li><a href="column/public-sector-influencer-campaign/"><span><em>自治体・公共機関</em>2026年12月22日</span><b>韓国の自治体・公共機関のイベントPR、インフルエンサー起用で確認すべきこと</b><i aria-hidden="true">→</i></a></li><li><a href="column/naver-keyword-challenge/"><span><em>NAVERインフルエンサー</em>2026年12月22日</span><b>NAVERの「キーワードチャレンジ」とは？韓国でのブランド活用法</b><i aria-hidden="true">→</i></a></li><li><a href="column/popup-store-promotion/"><span><em>ポップアップストア</em>2026年12月21日</span><b>韓国でポップアップストアを開くなら、オープン前に何を準備する？</b><i aria-hidden="true">→</i></a></li></ul>
 </section>
 <!-- column:end -->
 <div class="endwrap">
