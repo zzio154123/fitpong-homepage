@@ -534,11 +534,33 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 .hcol li i{font-style:normal;color:#4aa8e8;font-size:20px;transition:transform .3s}
 .hcol li a:hover{background:rgba(255,255,255,.06)}.hcol li a:hover i{transform:translateX(6px)}
 @media(max-width:600px){.hcol{padding-bottom:0}.hcol li:last-child a{border-bottom:0}.hcol .head{flex-direction:column;align-items:flex-start}.hcol li a{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.hcol li span{grid-column:1/-1}.hcol li span em{display:inline;margin-right:8px}}
+/* 미니 스크롤: 4개 반쯤 보이고, 목록 안에서 내리면 다음 글이 나온다 */
+.hscr{position:relative;--hp:max(5vw,16px,calc((100% - 1240px)/2));border-top:1px solid rgba(255,255,255,.16)}
+.hcol .hscr ul{border-top:0;max-height:400px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4aa8e8 transparent}
+.hscr.on ul{scrollbar-width:none}.hscr.on ul::-webkit-scrollbar{display:none}
+.hscr.on:not(.end) ul{-webkit-mask-image:linear-gradient(#000 calc(100% - 84px),transparent);mask-image:linear-gradient(#000 calc(100% - 84px),transparent)}
+.hcol .hscr li:last-child a{border-bottom:0}
+.hcol li a:focus-visible{outline:2px solid #4aa8e8;outline-offset:-3px}
+.hbar{display:none;position:absolute;top:14px;bottom:14px;right:calc(var(--hp) - 34px);width:20px;touch-action:none;cursor:grab}
+.hscr.on .hbar{display:block}
+.hbar::before,.hbar i{content:"";position:absolute;left:8px;width:4px;border-radius:4px}
+.hbar::before{top:0;bottom:0;background:rgba(255,255,255,.12)}
+.hbar i{top:0;background:#4aa8e8;transition:background .2s}
+.hbar:hover i,.hbar.drag i{background:#8fcdf5}.hbar.drag{cursor:grabbing}
+@media(max-width:1360px){.hbar{right:calc(var(--hp) - 26px)}}
+@media(max-width:600px){.hcol .hscr ul{max-height:372px}.hbar{right:0;width:16px}.hbar::before,.hbar i{left:7px;width:3px}}
 </style>
 <section class="hcol" id="column" aria-labelledby="hcolh">
   <div class="head"><div><p class="kicker">Insights</p><h2 id="hcolh">深入了解<br>韩国网红营销</h2></div><a class="all" href="column/">查看全部专栏 →</a></div>
-  <ul><li><a href="column/stay-influencer-requests/"><span><em>住宿合作</em>2026年12月23日</span><b>韩国民宿收到达人“免费住宿换评价”的请求，该怎么判断和回复？</b><i aria-hidden="true">→</i></a></li><li><a href="column/restaurant-marketing-checkup/"><span><em>餐厅营销</em>2026年12月23日</span><b>在韩国做了餐厅营销，客人还是没增加，应该先检查哪里？</b><i aria-hidden="true">→</i></a></li><li><a href="column/pet-influencer-checklist/"><span><em>宠物达人</em>2026年12月23日</span><b>邀约韩国宠物达人，应该先确认什么？</b><i aria-hidden="true">→</i></a></li><li><a href="column/food-product-review-campaign/"><span><em>食品体验</em>2026年12月23日</span><b>在韩国招募食品体验博主前，要先决定哪些事？</b><i aria-hidden="true">→</i></a></li></ul>
+  <div class="hscr"><ul><li><a href="column/stay-influencer-requests/"><span><em>住宿合作</em>2026年12月23日</span><b>韩国民宿收到达人“免费住宿换评价”的请求，该怎么判断和回复？</b><i aria-hidden="true">→</i></a></li><li><a href="column/restaurant-marketing-checkup/"><span><em>餐厅营销</em>2026年12月23日</span><b>在韩国做了餐厅营销，客人还是没增加，应该先检查哪里？</b><i aria-hidden="true">→</i></a></li><li><a href="column/pet-influencer-checklist/"><span><em>宠物达人</em>2026年12月23日</span><b>邀约韩国宠物达人，应该先确认什么？</b><i aria-hidden="true">→</i></a></li><li><a href="column/food-product-review-campaign/"><span><em>食品体验</em>2026年12月23日</span><b>在韩国招募食品体验博主前，要先决定哪些事？</b><i aria-hidden="true">→</i></a></li><li><a href="column/blog-coverage-vs-blogger-reviews/"><span><em>软文 · 体验</em>2026年12月23日</span><b>韩国博主软文是什么？和博主产品体验有什么区别？</b><i aria-hidden="true">→</i></a></li><li><a href="column/beauty-launch-seeding-by-product/"><span><em>美妆新品</em>2026年12月23日</span><b>在韩国推出美妆新品，护肤和彩妆的寄样应该有什么不同？</b><i aria-hidden="true">→</i></a></li><li><a href="column/restaurant-review-shortform/"><span><em>餐厅 · 美食</em>2026年12月22日</span><b>在韩国推广餐厅，博主探店和短视频先做哪个？</b><i aria-hidden="true">→</i></a></li><li><a href="column/beauty-micro-influencer-seeding/"><span><em>美妆寄样</em>2026年12月22日</span><b>在韩国给纳米·微型达人寄样（Seeding），应该怎么做？</b><i aria-hidden="true">→</i></a></li><li><a href="column/presale-blog-cafe-marketing/"><span><em>楼盘 · 房地产</em>2026年12月22日</span><b>韩国楼盘预售推广，博主软文和母婴社区怎么用？</b><i aria-hidden="true">→</i></a></li><li><a href="column/exhibition-preview-influencer/"><span><em>展览 · 演出</em>2026年12月22日</span><b>韩国展览开幕前的达人预览，应该怎么准备？</b><i aria-hidden="true">→</i></a></li><li><a href="column/new-stay-opening-promotion/"><span><em>住宿 · 民宿</em>2026年12月22日</span><b>在韩国新开的住宿，开业推广按什么顺序做？</b><i aria-hidden="true">→</i></a></li><li><a href="column/brand-launch-event-influencer/"><span><em>品牌活动</em>2026年12月22日</span><b>韩国品牌发布会和Showcase，邀请达人要怎么准备？</b><i aria-hidden="true">→</i></a></li></ul><div class="hbar" aria-hidden="true"><i></i></div></div>
 </section>
+<script>(()=>{const w=document.querySelector('.hscr');if(!w)return;const u=w.querySelector('ul'),b=w.querySelector('.hbar'),t=b.firstElementChild;let m=0,h=0,y0=null,s0=0;
+const max=()=>u.scrollHeight-u.clientHeight,pos=()=>{const x=max();t.style.transform=`translateY(${x>0?(m*u.scrollTop/x):0}px)`;w.classList.toggle('end',u.scrollTop>=x-2)};
+const fit=()=>{const n=innerWidth<=600?3:4,c=u.children[n];if(c)u.style.maxHeight=Math.round(c.offsetTop-u.offsetTop+c.offsetHeight*.5)+'px';w.classList.toggle('on',max()>4);h=Math.max(36,b.clientHeight*u.clientHeight/u.scrollHeight);m=b.clientHeight-h;t.style.height=h+'px';pos()};
+u.addEventListener('scroll',pos,{passive:true});addEventListener('resize',fit);new ResizeObserver(fit).observe(u);if(document.fonts)document.fonts.ready.then(fit);fit();
+b.addEventListener('pointerdown',e=>{e.preventDefault();const r=b.getBoundingClientRect(),k=e.clientY-r.top,c=m?m*u.scrollTop/max():0;if(k<c||k>c+h)u.scrollTop=(k-h/2)/m*max();y0=e.clientY;s0=u.scrollTop;b.setPointerCapture(e.pointerId);b.classList.add('drag')});
+b.addEventListener('pointermove',e=>{if(y0!==null)u.scrollTop=s0+(e.clientY-y0)/m*max()});
+for(const n of ['pointerup','pointercancel'])b.addEventListener(n,()=>{y0=null;b.classList.remove('drag')})})();</script>
 <!-- column:end -->
 <div class="endwrap">
 <section class="cta" id="contact">
