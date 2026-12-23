@@ -537,7 +537,7 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 .hcol .hscr ul{border-top:0;max-height:400px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4aa8e8 transparent}
 .hscr.on ul{scrollbar-width:none}.hscr.on ul::-webkit-scrollbar{display:none}
 .hscr.on:not(.end) ul{-webkit-mask-image:linear-gradient(#000 calc(100% - 84px),transparent);mask-image:linear-gradient(#000 calc(100% - 84px),transparent)}
-.hcol .hscr li:last-child a{border-bottom:0}
+.hcol .hscr li:last-child a{border-bottom:0}.hscr li a{height:100%;box-sizing:border-box}
 .hcol li a:focus-visible{outline:2px solid #4aa8e8;outline-offset:-3px}
 .hbar{display:none;position:absolute;top:14px;bottom:14px;right:calc(var(--hp) - 34px);width:20px;touch-action:none;cursor:grab}
 .hscr.on .hbar{display:block}
@@ -554,7 +554,7 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 </section>
 <script>(()=>{const w=document.querySelector('.hscr');if(!w)return;const u=w.querySelector('ul'),b=w.querySelector('.hbar'),t=b.firstElementChild;let m=0,h=0,y0=null,s0=0;
 const max=()=>u.scrollHeight-u.clientHeight,pos=()=>{const x=max();t.style.transform=`translateY(${x>0?(m*u.scrollTop/x):0}px)`;w.classList.toggle('end',u.scrollTop>=x-2)};
-const fit=()=>{const n=innerWidth<=600?3:4,c=u.children[n];if(c)u.style.maxHeight=Math.round(c.offsetTop-u.offsetTop+c.offsetHeight*.5)+'px';w.classList.toggle('on',max()>4);h=Math.max(36,b.clientHeight*u.clientHeight/u.scrollHeight);m=b.clientHeight-h;t.style.height=h+'px';pos()};
+const fit=()=>{const L=[...u.children];for(const x of L)x.style.height='';const H=L.map(x=>Math.ceil(x.getBoundingClientRect().height));L.forEach((x,i)=>x.style.height=H[i]+'px');const n=innerWidth<=600?3:4,c=u.children[n];if(c)u.style.maxHeight=Math.round(c.offsetTop-u.offsetTop+c.offsetHeight*.5)+'px';w.classList.toggle('on',max()>4);h=Math.max(36,b.clientHeight*u.clientHeight/u.scrollHeight);m=b.clientHeight-h;t.style.height=h+'px';pos()};
 u.addEventListener('scroll',pos,{passive:true});addEventListener('resize',fit);new ResizeObserver(fit).observe(u);if(document.fonts)document.fonts.ready.then(fit);fit();
 b.addEventListener('pointerdown',e=>{e.preventDefault();const r=b.getBoundingClientRect(),k=e.clientY-r.top,c=m?m*u.scrollTop/max():0;if(k<c||k>c+h)u.scrollTop=(k-h/2)/m*max();y0=e.clientY;s0=u.scrollTop;b.setPointerCapture(e.pointerId);b.classList.add('drag')});
 b.addEventListener('pointermove',e=>{if(y0!==null)u.scrollTop=s0+(e.clientY-y0)/m*max()});
