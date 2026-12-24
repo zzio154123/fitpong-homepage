@@ -269,6 +269,22 @@ button.btn{font-family:inherit;cursor:pointer;border:0}
 @media(max-width:960px){.ask{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:780px){.v3 .cards{grid-template-columns:minmax(0,1fr)}.v3 .card,.v3 .card:nth-child(even){padding:24px 0;border-bottom:1px solid var(--rule)}.v3 .card+.card{border-left:0}.v3 .card:last-child{border-bottom:0;padding-bottom:0}}
 @media(max-width:600px){main br.d{display:none}.sheet .btn,.hero .act .btn{flex:1 1 100%}}
+.ask form{margin:0}.ask .f{padding:0 0 22px}.ask .f>label,.ask .f>span{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:var(--t-q);font-weight:700;letter-spacing:-.02em}
+.ask .f em{font-style:normal;font-weight:600;font-size:var(--t-tag);color:var(--sky);letter-spacing:0}.ask .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.ask .f :is(input,textarea){display:block;box-sizing:border-box;width:100%;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.05);color:#f5f5f3;font:400 var(--t-body)/1.6 inherit;font-family:inherit;padding:12px 15px;transition:border-color .2s,background .2s}
+.ask .f textarea{min-height:112px;resize:vertical}.ask .f ::placeholder{color:#85878d;opacity:1}.ask .f :is(input,textarea):focus{outline:none;border-color:var(--sky);background:rgba(255,255,255,.08)}
+.ask .f :is(input,textarea):-webkit-autofill{-webkit-text-fill-color:#f5f5f3;box-shadow:0 0 0 99px #1d2024 inset}
+.ask .chips{display:flex;flex-wrap:wrap;gap:8px}.ask .chips label{position:relative;cursor:pointer}.ask .chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;padding:0;cursor:pointer}
+.ask .chips span{display:block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px;font-size:var(--t-small);color:#d6d7db;transition:background .2s,color .2s,border-color .2s}.ask .chips label:hover span{border-color:rgba(255,255,255,.5)}
+.ask .chips input:checked+span{background:#fff;border-color:#fff;color:#0e0e10;font-weight:700}.ask .chips input:focus-visible+span{outline:2px solid var(--sky);outline-offset:2px}
+.ask .agree{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:var(--t-small);color:#d6d7db}.ask .agree>label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.ask .agree input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--sky)}
+.ask .agree details{margin:8px 0 0 28px}.ask .agree summary{cursor:pointer;color:#a2a4aa;font-size:var(--t-cap);text-decoration:underline;text-underline-offset:3px;width:max-content}.ask .agree ul{margin:10px 0 0;padding:0 0 0 16px;color:#a2a4aa;font-size:var(--t-cap);line-height:1.8}
+.ask .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.ask .btn[disabled]{opacity:.55;cursor:default}.ask .err{margin:16px 0 0;color:#ffb4a8;font-size:var(--t-small)}
+.ask .alt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:20px 0 0;font-size:var(--t-cap);color:#a2a4aa}.ask .alt :is(a,button){font:inherit;color:#d6d7db;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.ask .alt :is(a,button):hover{color:#fff}
+.ask .done{text-align:center;padding:clamp(48px,7vw,96px) 0;outline:none}.ask .done b{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 22px;border-radius:50%;background:var(--sky);color:#0e0e10;font-size:24px}.ask .done h3{margin:0 0 10px;font-size:var(--t-item)}.ask .done p{margin:0;color:#a2a4aa;font-size:var(--t-body);line-height:1.8}
+.ask [hidden]{display:none!important}#ask{scroll-margin-top:96px}
+@media(min-width:961px){.ask>.head{position:sticky;top:120px}}
+@media(max-width:600px){.ask .two{grid-template-columns:minmax(0,1fr)}.ask .f :is(input,textarea){font-size:16px}}
 /* type:start */
 :root{--t-title:clamp(24px,2.6vw,34px);--t-item:clamp(18px,1.5vw,20px);--t-sub:17px;--t-q:16px;--t-body:14.5px;--t-small:14px;--t-cap:13px;--t-tag:12.5px}
 @media(max-width:600px){:root{--t-title:clamp(20px,5.8vw,25px);--t-item:17px;--t-sub:16px;--t-q:15px;--t-body:14px;--t-small:14px;--t-cap:12.5px;--t-tag:12px}}
@@ -362,8 +378,8 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
     <p class="crumb"><a href="../">FITPONG</a><span aria-hidden="true">/</span><b>Contact</b></p>
     <p class="mast" aria-hidden="true">Contact</p>
     <h1><span class="ko">문의하기</span>브랜드의 이야기를<br>먼저 들려주세요</h1>
-    <p class="lead">아직 정해진 게 없어도 괜찮습니다.<br><strong>브랜드 소개와 진행하고 싶은 내용</strong>을 메일로 보내주시면<br>확인 후 1~3영업일 내에 답변드립니다.</p>
-    <div class="act"><a class="btn dark" href="mailto:fitpong@naver.com?subject=%5B%ED%95%8F%ED%90%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85">메일로 문의하기 <i class="ar">→</i></a><button class="btn line" type="button" data-copy="fitpong@naver.com" data-ok="복사했어요" data-no="복사가 안 됐어요">메일 주소 복사</button></div>
+    <p class="lead">아직 정해진 게 없어도 괜찮습니다.<br><strong>브랜드 소개와 진행하고 싶은 내용</strong>을 남겨주시면<br>확인 후 1~3영업일 내에 답변드립니다.</p>
+    <div class="act"><a class="btn dark" href="#ask">문의 남기기 <i class="ar">→</i></a><button class="btn line" type="button" data-copy="fitpong@naver.com" data-ok="복사했어요" data-no="복사가 안 됐어요">메일 주소 복사</button></div>
     <p class="note">fitpong@naver.com</p>
   </div>
 </section>
@@ -376,8 +392,18 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
       <p>다 채우지 않으셔도 됩니다.<br>아는 것만 적어주시면<br class="m"> 나머지는 상담하면서 함께 정합니다.</p>
     </div>
     <div class="sheet rv">
-      <dl><div><dt>브랜드 / 제품</dt><dd>홈페이지나 제품 링크가 있으면 함께 보내주세요.</dd></div><div><dt>알리고 싶은 내용</dt><dd>신제품 출시, 매장 오픈, 행사 홍보처럼 편하게 적어주세요.</dd></div><div><dt>관심 있는 채널</dt><dd>네이버, 인스타그램, 유튜브, 현장 방문. 잘 모르셔도 괜찮아요.</dd></div><div><dt>희망 일정</dt><dd>출시일이나 행사 날짜가 있으면 알려주세요.</dd></div><div><dt>예산 범위</dt><dd>정해졌다면 적어주세요. 맞는 조합으로 제안드립니다.</dd></div></dl>
-      <div class="act"><a class="btn" href="mailto:fitpong@naver.com?subject=%5B%ED%95%8F%ED%90%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85&amp;body=%E2%96%A0%20%EB%B8%8C%EB%9E%9C%EB%93%9C%20%2F%20%EC%A0%9C%ED%92%88%20%28%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%EB%82%98%20%EB%A7%81%ED%81%AC%EA%B0%80%20%EC%9E%88%EC%9C%BC%EB%A9%B4%20%ED%95%A8%EA%BB%98%29%3A%0D%0A%0D%0A%E2%96%A0%20%EC%95%8C%EB%A6%AC%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%82%B4%EC%9A%A9%3A%0D%0A%0D%0A%E2%96%A0%20%EA%B4%80%EC%8B%AC%20%EC%9E%88%EB%8A%94%20%EC%B1%84%EB%84%90%20%28%EB%84%A4%EC%9D%B4%EB%B2%84%20%2F%20%EC%9D%B8%EC%8A%A4%ED%83%80%EA%B7%B8%EB%9E%A8%20%2F%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%2F%20%ED%98%84%EC%9E%A5%20%EB%B0%A9%EB%AC%B8%20%2F%20%EC%9E%98%20%EB%AA%A8%EB%A5%B4%EA%B2%A0%EC%9D%8C%29%3A%0D%0A%0D%0A%E2%96%A0%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%0D%0A%0D%0A%E2%96%A0%20%EC%98%88%EC%82%B0%20%EB%B2%94%EC%9C%84%20%28%EC%A0%95%ED%95%B4%EC%A1%8C%EB%8B%A4%EB%A9%B4%29%3A%0D%0A%0D%0A%E2%96%A0%20%ED%9A%8C%EC%8B%A0%20%EB%B0%9B%EC%9C%BC%EC%8B%A4%20%EB%B6%84%3A%0D%0A">양식으로 메일 쓰기 <i class="ar">→</i></a><button class="btn line" type="button" data-copy="■ 브랜드 / 제품 (홈페이지나 링크가 있으면 함께):
+      <form id="ask" action="https://script.google.com/macros/s/AKfycbwaM5Vmf4Yg0xExkCdrPlm29OSAUvM_0EoAYQRjjgMcvUzoVz5_77rtpmp6d1nDrwQj/exec" method="post">
+        <input type="hidden" name="lang" value="ko"><div class="hp" aria-hidden="true"><input name="fp_check" tabindex="-1" autocomplete="off"></div>
+        <div class="f"><label for="q-brand">브랜드 / 제품<em>필수</em></label><input id="q-brand" name="brand" type="text" maxlength="300" autocomplete="off" placeholder="브랜드명이나 제품 이름, 홈페이지 링크" required></div>
+        <div class="f"><label for="q-message">알리고 싶은 내용</label><textarea id="q-message" name="message" maxlength="4000" placeholder="신제품 출시, 매장 오픈, 행사 홍보처럼 편하게 적어주세요."></textarea></div>
+        <div class="f" role="group" aria-labelledby="q-ch"><span id="q-ch">관심 있는 채널</span><div class="chips"><label><input type="checkbox" name="channels" value="네이버"><span>네이버</span></label><label><input type="checkbox" name="channels" value="인스타그램"><span>인스타그램</span></label><label><input type="checkbox" name="channels" value="유튜브"><span>유튜브</span></label><label><input type="checkbox" name="channels" value="현장 방문"><span>현장 방문</span></label><label><input type="checkbox" name="channels" value="잘 모르겠어요"><span>잘 모르겠어요</span></label></div></div>
+        <div class="two"><div class="f"><label for="q-dates">희망 일정</label><input id="q-dates" name="dates" type="text" maxlength="200" autocomplete="off" placeholder="예: 3월 둘째 주"></div><div class="f"><label for="q-budget">예산 범위</label><input id="q-budget" name="budget" type="text" maxlength="200" autocomplete="off" placeholder="정해졌다면 적어주세요."></div></div>
+        <div class="two"><div class="f"><label for="q-name">이름 / 회사</label><input id="q-name" name="name" type="text" maxlength="120" autocomplete="name" placeholder=""></div><div class="f"><label for="q-phone">전화번호</label><input id="q-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="010-0000-0000"></div></div>
+        <div class="f"><label for="q-email">회신 받으실 이메일<em>필수</em></label><input id="q-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="name@example.com" required></div>
+        <div class="agree"><label><input type="checkbox" name="agree" value="yes" required><span>개인정보 수집 · 이용에 동의합니다. <b style="color:var(--sky);font-size:var(--t-tag)">필수</b></span></label><details><summary>자세히 보기</summary><ul><li>수집 항목: 이름 / 회사, 전화번호(선택), 이메일, 문의 내용</li><li>이용 목적: 문의 확인과 답변, 상담</li><li>보관 기간: 문의하신 날부터 1년, 이후 삭제</li><li>보관 장소: 구글 시트(Google LLC의 해외 서버), 네이버 메일</li><li>동의하지 않으실 수 있으며, 이 경우 문의창 대신 메일로 문의해 주세요.</li></ul></details></div>
+        <div class="act"><button class="btn" type="submit" data-wait="보내는 중…">문의 보내기 <i class="ar">→</i></button></div>
+        <p class="err" role="alert" hidden>보내지 못했어요. 잠시 뒤 다시 보내시거나 아래 메일로 문의해 주세요.</p>
+        <p class="alt"><span>메일이 편하시다면</span><a href="mailto:fitpong@naver.com?subject=%5B%ED%95%8F%ED%90%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85&amp;body=%E2%96%A0%20%EB%B8%8C%EB%9E%9C%EB%93%9C%20%2F%20%EC%A0%9C%ED%92%88%20%28%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%EB%82%98%20%EB%A7%81%ED%81%AC%EA%B0%80%20%EC%9E%88%EC%9C%BC%EB%A9%B4%20%ED%95%A8%EA%BB%98%29%3A%0D%0A%0D%0A%E2%96%A0%20%EC%95%8C%EB%A6%AC%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%82%B4%EC%9A%A9%3A%0D%0A%0D%0A%E2%96%A0%20%EA%B4%80%EC%8B%AC%20%EC%9E%88%EB%8A%94%20%EC%B1%84%EB%84%90%20%28%EB%84%A4%EC%9D%B4%EB%B2%84%20%2F%20%EC%9D%B8%EC%8A%A4%ED%83%80%EA%B7%B8%EB%9E%A8%20%2F%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%2F%20%ED%98%84%EC%9E%A5%20%EB%B0%A9%EB%AC%B8%20%2F%20%EC%9E%98%20%EB%AA%A8%EB%A5%B4%EA%B2%A0%EC%9D%8C%29%3A%0D%0A%0D%0A%E2%96%A0%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%0D%0A%0D%0A%E2%96%A0%20%EC%98%88%EC%82%B0%20%EB%B2%94%EC%9C%84%20%28%EC%A0%95%ED%95%B4%EC%A1%8C%EB%8B%A4%EB%A9%B4%29%3A%0D%0A%0D%0A%E2%96%A0%20%ED%9A%8C%EC%8B%A0%20%EB%B0%9B%EC%9C%BC%EC%8B%A4%20%EB%B6%84%3A%0D%0A">양식으로 메일 쓰기</a><button type="button" data-copy="■ 브랜드 / 제품 (홈페이지나 링크가 있으면 함께):
 
 ■ 알리고 싶은 내용:
 
@@ -388,7 +414,9 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 ■ 예산 범위 (정해졌다면):
 
 ■ 회신 받으실 분:
-" data-ok="복사했어요" data-no="복사가 안 됐어요">양식 복사</button></div>
+" data-ok="복사했어요" data-no="복사가 안 됐어요">양식 복사</button></p>
+      </form>
+      <div class="done" role="status" tabindex="-1" hidden><b aria-hidden="true">✓</b><h3>문의가 잘 도착했어요</h3><p>확인 후 1~3영업일 내에<br>적어주신 연락처로 답변드립니다.</p></div>
     </div>
   </div>
 </section>
@@ -445,5 +473,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mopen'
 addEventListener('scroll',()=>{if(n.classList.contains('mopen')&&Math.abs(scrollY-y0)>120)set(false)},{passive:true});
 q.addEventListener('change',()=>set(false))})();/* menu:end */</script>
 <script>document.querySelectorAll('[data-copy]').forEach(b=>{const o=b.textContent;let t;b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch(_){const a=document.createElement('textarea');a.value=b.dataset.copy;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?b.dataset.ok:b.dataset.no;clearTimeout(t);t=setTimeout(()=>b.textContent=o,1800)})})</script>
+<script>(()=>{const f=document.getElementById('ask');if(!f)return;const b=f.querySelector('[type=submit]'),e=f.querySelector('.err'),o=b.innerHTML;let busy=false;
+f.addEventListener('submit',async v=>{v.preventDefault();if(busy)return;busy=true;b.disabled=true;b.textContent=b.dataset.wait;e.hidden=true;let ok=false;
+try{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);const r=await fetch(f.action,{method:'POST',body:new URLSearchParams(new FormData(f)),signal:c.signal});ok=(await r.json()).ok===true;clearTimeout(t)}catch(_){}
+busy=false;b.disabled=false;b.innerHTML=o;if(!ok){e.hidden=false;return}
+const d=f.parentNode.querySelector('.done');f.hidden=true;d.hidden=false;d.focus({preventScroll:true});d.scrollIntoView({block:'center',behavior:'smooth'})})})()</script>
 </body>
 </html>

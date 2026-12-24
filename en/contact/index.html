@@ -271,6 +271,22 @@ button.btn{font-family:inherit;cursor:pointer;border:0}
 @media(max-width:960px){.ask{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:780px){.v3 .cards{grid-template-columns:minmax(0,1fr)}.v3 .card,.v3 .card:nth-child(even){padding:24px 0;border-bottom:1px solid var(--rule)}.v3 .card+.card{border-left:0}.v3 .card:last-child{border-bottom:0;padding-bottom:0}}
 @media(max-width:600px){main br.d{display:none}.sheet .btn,.hero .act .btn{flex:1 1 100%}}
+.ask form{margin:0}.ask .f{padding:0 0 22px}.ask .f>label,.ask .f>span{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:var(--t-q);font-weight:700;letter-spacing:-.02em}
+.ask .f em{font-style:normal;font-weight:600;font-size:var(--t-tag);color:var(--sky);letter-spacing:0}.ask .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.ask .f :is(input,textarea){display:block;box-sizing:border-box;width:100%;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.05);color:#f5f5f3;font:400 var(--t-body)/1.6 inherit;font-family:inherit;padding:12px 15px;transition:border-color .2s,background .2s}
+.ask .f textarea{min-height:112px;resize:vertical}.ask .f ::placeholder{color:#85878d;opacity:1}.ask .f :is(input,textarea):focus{outline:none;border-color:var(--sky);background:rgba(255,255,255,.08)}
+.ask .f :is(input,textarea):-webkit-autofill{-webkit-text-fill-color:#f5f5f3;box-shadow:0 0 0 99px #1d2024 inset}
+.ask .chips{display:flex;flex-wrap:wrap;gap:8px}.ask .chips label{position:relative;cursor:pointer}.ask .chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;padding:0;cursor:pointer}
+.ask .chips span{display:block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px;font-size:var(--t-small);color:#d6d7db;transition:background .2s,color .2s,border-color .2s}.ask .chips label:hover span{border-color:rgba(255,255,255,.5)}
+.ask .chips input:checked+span{background:#fff;border-color:#fff;color:#0e0e10;font-weight:700}.ask .chips input:focus-visible+span{outline:2px solid var(--sky);outline-offset:2px}
+.ask .agree{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:var(--t-small);color:#d6d7db}.ask .agree>label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.ask .agree input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--sky)}
+.ask .agree details{margin:8px 0 0 28px}.ask .agree summary{cursor:pointer;color:#a2a4aa;font-size:var(--t-cap);text-decoration:underline;text-underline-offset:3px;width:max-content}.ask .agree ul{margin:10px 0 0;padding:0 0 0 16px;color:#a2a4aa;font-size:var(--t-cap);line-height:1.8}
+.ask .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.ask .btn[disabled]{opacity:.55;cursor:default}.ask .err{margin:16px 0 0;color:#ffb4a8;font-size:var(--t-small)}
+.ask .alt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:20px 0 0;font-size:var(--t-cap);color:#a2a4aa}.ask .alt :is(a,button){font:inherit;color:#d6d7db;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.ask .alt :is(a,button):hover{color:#fff}
+.ask .done{text-align:center;padding:clamp(48px,7vw,96px) 0;outline:none}.ask .done b{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 22px;border-radius:50%;background:var(--sky);color:#0e0e10;font-size:24px}.ask .done h3{margin:0 0 10px;font-size:var(--t-item)}.ask .done p{margin:0;color:#a2a4aa;font-size:var(--t-body);line-height:1.8}
+.ask [hidden]{display:none!important}#ask{scroll-margin-top:96px}
+@media(min-width:961px){.ask>.head{position:sticky;top:120px}}
+@media(max-width:600px){.ask .two{grid-template-columns:minmax(0,1fr)}.ask .f :is(input,textarea){font-size:16px}}
 /* type:start */
 :root{--t-title:clamp(24px,2.6vw,34px);--t-item:clamp(18px,1.5vw,20px);--t-sub:17px;--t-q:16px;--t-body:14.5px;--t-small:14px;--t-cap:13px;--t-tag:12.5px}
 @media(max-width:600px){:root{--t-title:clamp(20px,5.8vw,25px);--t-item:17px;--t-sub:16px;--t-q:15px;--t-body:14px;--t-small:14px;--t-cap:12.5px;--t-tag:12px}}
@@ -364,8 +380,8 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
     <p class="crumb"><a href="../">FITPONG</a><span aria-hidden="true">/</span><b>Contact</b></p>
     <p class="mast" aria-hidden="true">Contact</p>
     <h1><span class="ko">Contact</span>Planning a campaign in Korea?<br>Tell us about your brand</h1>
-    <p class="lead">It's fine if nothing is decided yet.<br>Email us <strong>a brief intro to your brand and what you'd like to do</strong>,<br class="d"> and we'll reply within 1–3 business days.</p>
-    <div class="act"><a class="btn dark" href="mailto:fitpong@naver.com?subject=%5BFITPONG%20inquiry%5D%20Brand%20name">Email us <i class="ar">→</i></a><button class="btn line" type="button" data-copy="fitpong@naver.com" data-ok="Copied" data-no="Couldn&#x27;t copy">Copy email address</button></div>
+    <p class="lead">It's fine if nothing is decided yet.<br>Leave <strong>a brief intro to your brand and what you'd like to do</strong>,<br class="d"> and we'll reply within 1–3 business days.</p>
+    <div class="act"><a class="btn dark" href="#ask">Send an inquiry <i class="ar">→</i></a><button class="btn line" type="button" data-copy="fitpong@naver.com" data-ok="Copied" data-no="Couldn&#x27;t copy">Copy email address</button></div>
     <p class="note">fitpong@naver.com</p>
   </div>
 </section>
@@ -378,8 +394,18 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
       <p>You don't have to fill in everything.<br>Tell us what you know,<br class="m"> and we'll work out the rest together.</p>
     </div>
     <div class="sheet rv">
-      <dl><div><dt>Brand / product</dt><dd>Include your website or a product link if you have one.</dd></div><div><dt>What you'd like to promote</dt><dd>A product launch, a store opening, an event. A few words are enough.</dd></div><div><dt>Channels you're interested in</dt><dd>Naver, Instagram, YouTube or on‑site visits. Not sure is fine too.</dd></div><div><dt>Preferred dates</dt><dd>Let us know if there is a launch or event date.</dd></div><div><dt>Budget range</dt><dd>If it's decided, tell us and we'll suggest a mix that fits.</dd></div></dl>
-      <div class="act"><a class="btn" href="mailto:fitpong@naver.com?subject=%5BFITPONG%20inquiry%5D%20Brand%20name&amp;body=%E2%96%A0%20Brand%20%2F%20product%20%28website%20or%20link%2C%20if%20any%29%3A%0D%0A%0D%0A%E2%96%A0%20What%20you%27d%20like%20to%20promote%3A%0D%0A%0D%0A%E2%96%A0%20Channels%20%28Naver%20%2F%20Instagram%20%2F%20YouTube%20%2F%20On-site%20visits%20%2F%20Not%20sure%29%3A%0D%0A%0D%0A%E2%96%A0%20Preferred%20dates%3A%0D%0A%0D%0A%E2%96%A0%20Budget%20range%20%28if%20decided%29%3A%0D%0A%0D%0A%E2%96%A0%20Contact%20person%3A%0D%0A">Email with this template <i class="ar">→</i></a><button class="btn line" type="button" data-copy="■ Brand / product (website or link, if any):
+      <form id="ask" action="https://script.google.com/macros/s/AKfycbwaM5Vmf4Yg0xExkCdrPlm29OSAUvM_0EoAYQRjjgMcvUzoVz5_77rtpmp6d1nDrwQj/exec" method="post">
+        <input type="hidden" name="lang" value="en"><div class="hp" aria-hidden="true"><input name="fp_check" tabindex="-1" autocomplete="off"></div>
+        <div class="f"><label for="q-brand">Brand / product<em>Required</em></label><input id="q-brand" name="brand" type="text" maxlength="300" autocomplete="off" placeholder="Brand or product name, website link" required></div>
+        <div class="f"><label for="q-message">What you'd like to promote</label><textarea id="q-message" name="message" maxlength="4000" placeholder="A product launch, a store opening, an event. A few words are enough."></textarea></div>
+        <div class="f" role="group" aria-labelledby="q-ch"><span id="q-ch">Channels you're interested in</span><div class="chips"><label><input type="checkbox" name="channels" value="네이버"><span>Naver</span></label><label><input type="checkbox" name="channels" value="인스타그램"><span>Instagram</span></label><label><input type="checkbox" name="channels" value="유튜브"><span>YouTube</span></label><label><input type="checkbox" name="channels" value="현장 방문"><span>On-site visits</span></label><label><input type="checkbox" name="channels" value="잘 모르겠어요"><span>Not sure</span></label></div></div>
+        <div class="two"><div class="f"><label for="q-dates">Preferred dates</label><input id="q-dates" name="dates" type="text" maxlength="200" autocomplete="off" placeholder="e.g. second week of March"></div><div class="f"><label for="q-budget">Budget range</label><input id="q-budget" name="budget" type="text" maxlength="200" autocomplete="off" placeholder="If it&#x27;s decided"></div></div>
+        <div class="two"><div class="f"><label for="q-name">Name / company</label><input id="q-name" name="name" type="text" maxlength="120" autocomplete="name" placeholder=""></div><div class="f"><label for="q-phone">Phone number</label><input id="q-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="With country code, e.g. +1"></div></div>
+        <div class="f"><label for="q-email">Your email<em>Required</em></label><input id="q-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="name@example.com" required></div>
+        <div class="agree"><label><input type="checkbox" name="agree" value="yes" required><span>I agree to the collection and use of my personal information. <b style="color:var(--sky);font-size:var(--t-tag)">Required</b></span></label><details><summary>Details</summary><ul><li>What we collect: name / company, phone number (optional), email, inquiry details</li><li>Why: to review and answer your inquiry</li><li>How long: one year from the date of your inquiry, then deleted</li><li>Where: Google Sheets (Google LLC servers outside Korea) and Naver Mail in Korea</li><li>You may decline. In that case, please email us instead of using this form.</li></ul></details></div>
+        <div class="act"><button class="btn" type="submit" data-wait="Sending…">Send inquiry <i class="ar">→</i></button></div>
+        <p class="err" role="alert" hidden>It didn't go through. Please try again in a moment or email us below.</p>
+        <p class="alt"><span>Prefer email?</span><a href="mailto:fitpong@naver.com?subject=%5BFITPONG%20inquiry%5D%20Brand%20name&amp;body=%E2%96%A0%20Brand%20%2F%20product%20%28website%20or%20link%2C%20if%20any%29%3A%0D%0A%0D%0A%E2%96%A0%20What%20you%27d%20like%20to%20promote%3A%0D%0A%0D%0A%E2%96%A0%20Channels%20%28Naver%20%2F%20Instagram%20%2F%20YouTube%20%2F%20On-site%20visits%20%2F%20Not%20sure%29%3A%0D%0A%0D%0A%E2%96%A0%20Preferred%20dates%3A%0D%0A%0D%0A%E2%96%A0%20Budget%20range%20%28if%20decided%29%3A%0D%0A%0D%0A%E2%96%A0%20Contact%20person%3A%0D%0A">Email with this template</a><button type="button" data-copy="■ Brand / product (website or link, if any):
 
 ■ What you&#x27;d like to promote:
 
@@ -390,7 +416,9 @@ nav ul>.mcta>a{padding:7px 13px;text-align:center;font-size:13px;font-weight:700
 ■ Budget range (if decided):
 
 ■ Contact person:
-" data-ok="Copied" data-no="Couldn&#x27;t copy">Copy template</button></div>
+" data-ok="Copied" data-no="Couldn&#x27;t copy">Copy template</button></p>
+      </form>
+      <div class="done" role="status" tabindex="-1" hidden><b aria-hidden="true">✓</b><h3>We've got your inquiry</h3><p>We'll get back to you by email or phone<br>within 1–3 business days.</p></div>
     </div>
   </div>
 </section>
@@ -447,5 +475,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('mopen'
 addEventListener('scroll',()=>{if(n.classList.contains('mopen')&&Math.abs(scrollY-y0)>120)set(false)},{passive:true});
 q.addEventListener('change',()=>set(false))})();/* menu:end */</script>
 <script>document.querySelectorAll('[data-copy]').forEach(b=>{const o=b.textContent;let t;b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch(_){const a=document.createElement('textarea');a.value=b.dataset.copy;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?b.dataset.ok:b.dataset.no;clearTimeout(t);t=setTimeout(()=>b.textContent=o,1800)})})</script>
+<script>(()=>{const f=document.getElementById('ask');if(!f)return;const b=f.querySelector('[type=submit]'),e=f.querySelector('.err'),o=b.innerHTML;let busy=false;
+f.addEventListener('submit',async v=>{v.preventDefault();if(busy)return;busy=true;b.disabled=true;b.textContent=b.dataset.wait;e.hidden=true;let ok=false;
+try{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);const r=await fetch(f.action,{method:'POST',body:new URLSearchParams(new FormData(f)),signal:c.signal});ok=(await r.json()).ok===true;clearTimeout(t)}catch(_){}
+busy=false;b.disabled=false;b.innerHTML=o;if(!ok){e.hidden=false;return}
+const d=f.parentNode.querySelector('.done');f.hidden=true;d.hidden=false;d.focus({preventScroll:true});d.scrollIntoView({block:'center',behavior:'smooth'})})})()</script>
 </body>
 </html>
